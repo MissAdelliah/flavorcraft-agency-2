@@ -4,32 +4,36 @@
 
 **Environment:** macOS, VS Code, Google Chrome
 
-### Installation Verification
+**Project:** FlavorCraft Labs – Team Alpha
+
+### 1. Installation Verification
 
 | Test | Result | Notes |
 |---|---|---|
-| Clean repository clone | PASS | Repository cloned successfully |
-| Dependency installation | PASS | `npm ci` completed successfully |
+| Clean repository clone | PASS | Repository cloned successfully from GitHub |
+| Dependency installation | PASS | `npm ci` completed successfully; 363 packages added |
 | Dependency audit | PASS | 0 vulnerabilities reported |
 | Development server | PASS | Next.js 16.4.6 started successfully |
-| Production build | NOT RUN | Pending verification |
-| ESLint | NOT RUN | Pending verification |
-| Automated tests | NOT RUN | Pending verification |
+| Production build | PASS | `npm run build` completed successfully |
+| Production server startup | PASS | `npm run start` started successfully |
+| Browser rendering | PASS | Initial FlavorCraft Labs page loaded in Google Chrome |
+| ESLint | NOT RUN | Command configured but not yet verified |
+| Prettier | NOT RUN | Installed, but no formatting script configured |
+| Automated tests | NOT CONFIGURED | No testing framework or test script currently available |
 
-### Observations
+### 2. Development Server Verification
 
+**Result:** PASS
+
+**Command:** `npm run dev`
+
+**Observations:**
 - Next.js 16.4.6 with Turbopack started successfully.
 - Development server reported ready in 2.7 seconds.
-- npm displayed a deprecation warning relating to ESLint 9.39.5. This should be reviewed by the development team.
+- Local application was accessible at `http://localhost:3000`.
+- Initial FlavorCraft Labs page rendered successfully in Google Chrome.
 
-### Outstanding Checks
-
-- Verify the application loads in the browser.
-- Verify the production build.
-- Verify configured linting and testing commands.
-
-
-### Production Build Verification
+### 3. Production Build Verification
 
 **Result:** PASS
 
@@ -39,18 +43,66 @@
 - Next.js 16.4.6 compiled successfully.
 - TypeScript checks completed successfully.
 - Static page generation completed (4/4).
+- Page optimisation completed successfully.
 - Production build completed without errors.
 
-### Package Configuration Review
+### 4. Production Server Verification
+
+**Result:** PASS (server startup)
+
+**Command:** `npm run start`
 
 **Observations:**
-- ESLint is installed and a lint script is configured.
-- Prettier is installed, but no formatting script is currently configured.
-- No automated testing framework or test script is currently configured.
-- npm displayed an ESLint deprecation warning during dependency installation.
+- Production server started successfully.
+- Next.js 16.4.6 initialised correctly.
+- Server reported ready in approximately 203ms.
+- No startup errors were displayed.
 
-**Outstanding actions:**
-- Run and verify the ESLint command.
-- Confirm formatting commands with the developers.
-- Discuss whether automated testing will be implemented.
+**Note:** The production server must be running for the production application to be accessible in the browser. The production build command alone does not start a server.
+
+### 5. Package Configuration Review
+
+**Observed configuration:**
+
+| Tool | Configuration | Status |
+|---|---|---|
+| Next.js | 16.4.6 | Configured |
+| React | 19.3.0 | Configured |
+| TypeScript | 5 | Configured |
+| Tailwind CSS | 4.3.3 | Configured |
+| ESLint | 9.39.5 | Configured |
+| Prettier | 3.10.1 | Installed |
+| Vitest / Testing framework | None identified | Not configured |
+
+**Available npm scripts:**
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+
+### 6. Observations and Warnings
+
+- npm displayed a deprecation warning relating to ESLint 9.39.5 during dependency installation.
+- Dependency installation completed successfully despite the warning.
+- Prettier is installed, but no dedicated formatting script is currently configured.
+- No automated testing framework or test script has been identified.
+- The initial application currently displays starter content rather than the completed recipe discovery functionality.
+
+### 7. Outstanding Actions
+
+- Run and verify the configured ESLint command.
+- Confirm formatting commands and procedures with the development team.
+- Discuss automated testing framework selection with developers.
 - Investigate the ESLint deprecation warning.
+- Repeat browser and functional testing as application features are implemented.
+
+---
+
+**Verification Summary**
+
+The initial development environment has been successfully cloned, installed and started locally. Both development and production builds have been verified successfully, and the initial application page renders in Google Chrome.
+
+Further verification of linting, formatting and automated testing remains pending.
