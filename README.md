@@ -20,7 +20,7 @@ The client has provided a preliminary Figma design as a baseline reference.
 The provided design must not be directly replicated. The team is expected to develop its own visual identity, design system and user experience based on customer interviews, research findings and client requirements.
 The final design should prioritise accessibility, responsiveness, usability and a distraction-free recipe discovery experience.
 
-# Team Members
+## Team Members
 
 Name - Role - GitHub
 
@@ -31,7 +31,7 @@ Name - Role - GitHub
 - Nicklas Øen | Developer
 - Tomine Rønningen Haug | SEO & Analytics | tominehaug
 
-# Features
+## Features
 
 - Recipe feed, text search and category filtering
 - Individual recipe pages with ingredients and instructions
@@ -59,16 +59,45 @@ Name - Role - GitHub
 |                    | Microsoft Clarity         |
 | Deployment         | Vercel                    |
 
-## Project Folder Structure EXAMPLE (needs to be established) (devs to update)
+### Production
 
-The project follows a modular folder structure based on introduced in the Agency 2 course material.
+| Package | Purpose                              |
+| ------- | ------------------------------------ |
+| Next.js | Framework, routing, server rendering |
+| React   | UI library                           |
+
+### Development
+
+| Package      | Purpose                           |
+| ------------ | --------------------------------- |
+| TypeScript   | Type safety                       |
+| Tailwind CSS | Utility-first styling             |
+| ESlint       | Finds bugs, enforces code quality |
+| Prettier     | Consistent formatting             |
+
+### Code quality
+
+- ESLint: `npm run lint`
+- Prettier: runs automatically on save
+
+### Routing and state management
+
+- Routing: Next.js App router (`/`, `/recipe/[id]`, `/favorites`)
+- State: React context for favorites, saved in localStorage
+
+### API integration
+
+- Native `fetch` in server components
+- All calls in `src/services/api`
+
+## Project Folder Structure
+
+The project follows a modular folder structure based on content introduced in the Agency 2 course material.
 The proposed structure is subject to the team's final framework and technology stack decisions.
 
 ```text
 flavorcraft-agency-2/
-├── .github/
-│   └── pull_request_template.md
-│
+
 ├── public/
 │
 ├── src/
@@ -92,7 +121,7 @@ flavorcraft-agency-2/
 │   │   ├── api/ (all api calls)
 │   │   └── analytics/
 │   │
-│   ├── types/ product.ts
+│   ├── types/ recipe.ts
 │   ├── utils/
 │   │   └── seo/
 │   │
@@ -112,7 +141,24 @@ flavorcraft-agency-2/
 └── README.md
 ```
 
-# Getting Started
+## Conventions
+
+**Naming**
+
+- Components: PascalCase (`RecipeCard.tsx`)
+- Hooks: `use` prefix (`useFavorites.tsx`)
+- Types: PascalCase (`Recipe`)
+- Branches: `feature/name`, `bugfix/name`
+- Other files, variables and functions: camelCase
+
+**Architecture**
+
+- All API calls live in `src/services/api`
+- Server components by default, `"use client"` only when state or events are needed
+- Components grouped by feature in `src/components`
+- SEO helpers in `src/utils/seo`, analytics in `src/services/analytics`
+
+## Getting Started
 
 Prerequisites
 
@@ -124,7 +170,7 @@ Check your node version with `node -v`
 
 - Access to the shared GitHub repository
 
-# Installation
+## Installation
 
 Clone the repository and navigate into the project directory:
 `git clone https://github.com/MissAdelliah/flavorcraft-agency-2.git`
@@ -136,19 +182,35 @@ Once the application has been initialized:
 
 Open the local development URL shown in the terminal (usually http://localhost:3000)
 
-# Git Workflow
+## Available Scripts
 
-main — production-ready code
-develop — integration branch
-feature/_ — new features
-bugfix/_ — bug fixes
-release/_ — release preparation
-hotfix/_ — urgent production fixes
+| Command         | What it does                                             |
+| --------------- | -------------------------------------------------------- |
+| `npm run dev`   | Starts the development server at `http://localhost:3000` |
+| `npm run build` | Creates an optimized production build                    |
+| `npm run start` | Runs the production build (run `build` first)            |
+| `npm run lint`  | Runs ESLint to check code quality                        |
+
+## Deployment
+
+The app is deployed on Vercel
+
+- Pull requests get a preview deployment automatically (link in the Vercel bot comment on the PR)
+- Merging to `main` deploys to production automatically
+- Vercel runs `npm run build` on every push. A failed build blocks the deployment
+- Testing is manual (QA tests the preview URL)
+
+## Git Workflow
+
+`main` — production-ready code, deployed to Vercel
+`feature/*` — new features
+`bugfix/*` — bug fixes
+`hotfix/*` — urgent production fixes
 
 Create a branch for each assigned task. Use semantic commit messages and link pull requests to their corresponding GitHub issues.
 Protect the shared branches. Changes must receive at least one peer approval and QA sign-off before merging into main.
 
-# Quality Assurance
+## Quality Assurance
 
 The application will undergo manual and automated testing to ensure functionality, responsiveness, accessibility and reliability.
 
@@ -171,7 +233,8 @@ The application will undergo manual and automated testing to ensure functionalit
 
 ## Testing Commands
 
-Testing and code quality commands will be documented once the development environment and tooling have been finalised.
+- `npm run lint`: runs ESLint to check code quality
+- Manual testing: run `npm run dev` and test in the browser
 
 ## Quality Standards
 
@@ -185,7 +248,7 @@ Testing and code quality commands will be documented once the development enviro
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines, Git workflow, coding standards and team collaboration.
 - [AI_LOG.md](AI_LOG.md) — Responsible AI usage guidelines and documentation of AI-assisted contributions.
-- [WORKFLOW_FRAMEWORK_CONDUCT.md](WORKFLOW_FRAMEWORK_CONDUCT.md) - Not supposed to be updated or added to, Agile workflow, team responsibilities, communication, professional conduct and conflict resolution.
+- [WORKFLOW_FRAMEWORK_CONDUCT.md](WORKFLOW_FRAMEWORK_CONDUCT.md) - Agile workflow, team responsibilities, communication, professional conduct and conflict resolution. Do not edit.
 
 ### Updating the AI Log
 
@@ -215,11 +278,11 @@ Include the changes in your existing pull request. There is no need to create a 
 
 If you forgot to document your AI usage and your original pull request has already been merged, create a separate documentation branch.
 
-Update your local development branch:
+Update your local main branch:
 
 ```bash
-git switch develop
-git pull origin develop
+git switch main
+git pull origin main
 ```
 
 Create a new branch:
@@ -242,7 +305,7 @@ git commit -m "docs: update AI usage log"
 git push -u origin docs/update-ai-log
 ```
 
-Create a pull request targeting `develop` and request a peer review.
+Create a pull request targeting `main` and request a peer review.
 
 ### Documentation Guidelines
 
