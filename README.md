@@ -9,8 +9,8 @@ Product Owner: Monde Sineke
 
 - [Noroff API Documentation](https://docs.noroff.dev/)
 - [Recipe Book API](https://v2.api.noroff.dev/recipe-book/recipes)
-- [Figma – Client Design Reference](https://www.figma.com/design/FAGzx9gqzNiLzP17GTyMQ1/Smart-Recipe-Book-Design?node-id=0-1&t=6xM4B1kADaljVm83-1)
-- Team Figma Design: (https://www.figma.com/design/GEcU5wTsvtKA4qcJuANcV9/flavorcraft?node-id=0-1&t=rv71A1LM9GEsDKcL-1)
+- [Figma – Client Design Reference](https://www.figma.com/design/FAGzx9gqzNiLzP17GTyMQ1/Smart-Recipe-Book-Design?node-id=0-1&t=6xM4B1kADaljVm83-1 )
+- Team Figma Design: (https://www.figma.com/design/GEcU5wTsvtKA4qcJuANcV9/flavorcraft?node-id=0-1&t=rv71A1LM9GEsDKcL-1) (https://www.figma.com/design/GEcU5wTsvtKA4qcJuANcV9/flavorcraft?node-id=3-9&t=wMu6O9VmOGewVF3y-1)
 - GitHub Projects: (https://github.com/users/MissAdelliah/projects/11)
 - Live Application: TBD
 
