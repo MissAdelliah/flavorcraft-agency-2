@@ -12,7 +12,9 @@ Product Owner: Monde Sineke
 - [Figma – Client Design Reference](https://www.figma.com/design/FAGzx9gqzNiLzP17GTyMQ1/Smart-Recipe-Book-Design?node-id=0-1&t=6xM4B1kADaljVm83-1 )
 - Team Figma Design: (https://www.figma.com/design/GEcU5wTsvtKA4qcJuANcV9/flavorcraft?node-id=0-1&t=rv71A1LM9GEsDKcL-1) (https://www.figma.com/design/GEcU5wTsvtKA4qcJuANcV9/flavorcraft?node-id=3-9&t=wMu6O9VmOGewVF3y-1)
 - GitHub Projects: (https://github.com/users/MissAdelliah/projects/11)
-- Live Application: TBD
+- Live Application: 
+| Live Application | [FlavorCraft Labs](https://flavorcraft-agency-2.vercel.app/) |
+
 
 ## Design System & UI Customization
 
