@@ -56,7 +56,7 @@ Name - Role - GitHub
 | Project management | GitHub Projects           |
 | Performance        | Google Lighthouse         |
 | Testing            | Manual testing            |
-| Analytics          | Google Analytics 4,       |
+| Analytics          | Plausible,                |
 |                    | Google Search Console,    |
 |                    | Microsoft Clarity         |
 | Deployment         | Vercel                    |
