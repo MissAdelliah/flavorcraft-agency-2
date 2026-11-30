@@ -74,6 +74,11 @@
 | Prettier | 3.10.1 | Installed |
 | Vitest / Testing framework | None identified | Not configured |
 
+
+**ESLint configuration:**
+
+ESLint is configured using the Next.js Core Web Vitals and TypeScript configurations. The configuration excludes generated build folders and `next-env.d.ts`.
+
 **Available npm scripts:**
 
 | Command | Purpose |
