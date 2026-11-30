@@ -76,6 +76,14 @@ Testing will be performed using:
 | Mobile | Mobile layout testing |
 | Google Lighthouse | Performance, accessibility and SEO audits |
 
+
+| Browser | Priority |
+|---|---|
+| Google Chrome | Primary |
+| Safari | Secondary (to be confirmed) |
+| Mozilla Firefox | Secondary (to be confirmed) |
+
+
 Additional browsers may be tested where possible.
 
 ## 5. Manual Test Cases
@@ -176,6 +184,13 @@ Each bug report should include:
 - **Actual result:** What happened instead.
 - **Severity:** Critical, High, Medium or Low.
 - **Screenshots:** Include where relevant.
+
+| Severity | Description |
+|---|---|
+| Critical | Application crashes or essential functionality is completely unavailable |
+| High | Major functionality is broken with no reasonable workaround |
+| Medium | Functionality behaves incorrectly but a workaround exists |
+| Low | Minor visual, cosmetic or usability issue |
 
 Once a developer has addressed the issue, QA should retest it and update the issue accordingly.
 
