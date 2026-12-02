@@ -7,7 +7,7 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
     <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <Link href={`/recipes/${recipe.id}`} className="block">
-        {recipe.image ? (
+        {recipe.image?.url ? (
           <img
             src={recipe.image.url}
             alt={recipe.image.alt}
