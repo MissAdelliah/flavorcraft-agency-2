@@ -19,3 +19,10 @@ There are two ways to add your AI usage:
 ---
 
 ## Entries
+
+### 1-12-2026 | Tomine | Claude
+
+- **Task: Write SEO and Analytics documentation in SEO_AND_ANALYTICS.md**
+- **Used for: Insight into common practices for content and structure of this documentation. Received a suggested structure of sections that I followed.**
+- **Changes made: Structured and filled out the contents of the documentation**
+- **Link: https://github.com/MissAdelliah/flavorcraft-agency-2/issues/25**
