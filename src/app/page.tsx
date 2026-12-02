@@ -1,7 +1,13 @@
-export default function Home() {
+import RecipeFeed from '@/components/recipes/RecipeFeed';
+import getAllRecipes from '@/services/api/getAllRecipes';
+
+export default async function Home() {
+  const recipes = await getAllRecipes();
+
   return (
-    <main>
+    <div className="mx-auto max-w-6xl px-6 py-8">
       <h1>FlavorCraft Labs</h1>
-    </main>
+      <RecipeFeed recipes={recipes}></RecipeFeed>
+    </div>
   );
 }
