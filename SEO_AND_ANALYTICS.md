@@ -80,13 +80,166 @@ Used to:
 
 Target: 90+ in all areas
 
-## 6. Analytics Configuration Requirements
+## 6. SEO Implementation
 
-### 6.1 Plausible Analytics
+### 6.1 Base configuration in the Root Layout
+
+Set site-wide defaults once in the root layout. Individual pages build on or override these.
+
+```tsx
+// src/app/layout.tsx
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://flavorcraft-agency-2.vercel.app/'),
+  title: 'FlavorCraft Labs',
+  description: 'Smart recipe discovery',
+};
+```
+
+- `metadataBase` is the base URL that turns relative URLs in metadata (canonical URLs, Open Graph images) into absolute ones. It must be set to the production domain.
+- src/app/layout.tsx sets a default/fallback for title and description.
+
+- [Next.js Metadata Documentation](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
+
+### 6.2 DYnamic Page Titles and Meta Descriptions
+
+Override metadata per page to get unique ones.
+
+Generate metadata on dynamic pages:
+
+```tsx
+// src/app/recipes/[id]/page.tsx
+import type { Metadata } from 'next';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const recipe = await getRecipe(id);
+
+  return {
+    title: recipe.title,
+    description: recipe.summary,
+  };
+}
+```
+
+Overwrite on static pages:
+
+```tsx
+// src/app/favorites/page.tsx
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'My Favorites | FlavorCraft Labs',
+  description: 'Overview of your favorite recipes.',
+};
+```
+
+### 6.4 Open Graph Metadata
+
+In page.tsx add the following to metadata with generateMetadata (or create a static one):
+
+```tsx
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return {
+    {/* other data */ }
+    openGraph: {
+        title: recipe.title,
+        description: recipe.description,
+        url: `/recipes/${recipe.id}`,
+        siteName: "FlavorCraft Labs",
+        type: "article",
+        publishedTime: recipe.created,
+        images: [
+            {
+            url: recipe.image.url,
+            alt: recipe.image.alt,
+            width: 1200,
+            height: 630,
+            },
+        ],
+    },
+  }
+}
+```
+
+Recommended for OG is `height: 630` and `width: 1200`.
+
+- [Open Graph Documentation](https://nextjs.org/docs/app/guides/json-ld)
+
+### 6.5 Structured Data / Schema.org Recipe and JSON-LD
+
+Render structured data as a <script> tag in your layout.js or page.js components.
+
+```tsx
+export default async function Page({ params }) {
+  const { id } = await params;
+  const recipe = await getRecipe(id);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: recipe.title,
+    description: recipe.description,
+    recipeCategory: recipe.category,
+    prepTime: toDuration(recipe.prepTime),
+    cookTime: toDuration(recipe.cookTime),
+    totalTime: toDuration(recipe.prepTime + recipe.cookTime),
+    recipeYield: `${recipe.servings} servings`,
+    keywords: recipe.tags.join(', '),
+    recipeIngredient: recipe.ingredients.map(formatIngredient),
+    recipeInstructions: recipe.instructions.map((text) => ({
+      '@type': 'HowToStep',
+      text,
+    })),
+    image: [recipe.image.url],
+    author: { '@type': 'Person', name: recipe.owner.name },
+    datePublished: recipe.created,
+    dateModified: recipe.updated,
+  };
+
+  return (
+    <section>
+      {/* Add JSON-LD to your page */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      {/* ... */}
+    </section>
+  );
+}
+```
+
+- Create a helper function `formatIngredient` to handle cases of undefined or bad data in `ingredients.unit`
+- Create a helper function `toDuration` to convert minutes into ISO 8601 duration
+
+- [Next.js Documentation on JSON-LD](https://nextjs.org/docs/app/guides/json-ld)
+
+### 6.7 Sitemap.xml
+
+### 6.8 Robots.txt
+
+## 6.9 SEO Test and Validation
+
+- View page source and check `<title>`, meta description, canonical and `og:` tags
+- Rich Results Test (search.google.com/test/rich-results) for Recipe data
+- Open `/sitemap.xml` and `/robots.txt` on the deployed site
+- Google Search Console: confirm the sitemap is accepted and pages are indexed
+
+## 7. Analytics Configuration Requirements
+
+### 7.1 Plausible Analytics
 
 Install tracking script in <head> of src/app/layout.tsx
 
-```
+```tsx
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-FnbrHYodvGC49iSD6pzPE.js"></script>
 <script>
@@ -95,11 +248,11 @@ Install tracking script in <head> of src/app/layout.tsx
 </script>
 ```
 
-### 6.2 Microsoft Clarity
+### 7.2 Microsoft Clarity
 
 Install tracking script in <head> of src/app/layout.tsx
 
-```
+```tsx
 <!-- Microsoft Clarity tracking script -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -110,23 +263,26 @@ Install tracking script in <head> of src/app/layout.tsx
 </script>
 ```
 
-### 6.3 Google Search Console
+### 7.3 Google Search Console
 
 Add verification tag to <head> of src/app/layout.tsx
 
-```
-<meta name="google-site-verification" content="3JoNumJEHqmlVRO_reo18ByNPZtKqAzbH7wLUs_-pB4" />
+```tsx
+<meta
+  name="google-site-verification"
+  content="3JoNumJEHqmlVRO_reo18ByNPZtKqAzbH7wLUs_-pB4"
+/>
 ```
 
-### 6.4 Google Lighthouse
+### 7.4 Google Lighthouse
 
 Available through Chrome DevTools. No tracking script needed.
 
-## 7. Testing and Validation
+## 8. Testing and Validation
 
 Make sure to convey tests on deployed live page.
 
-### 7.1 SEO Validation
+### 8.1 SEO Validation
 
 Verify that the project meets expected standard of SEO. Use the SEO requirements section as a check list.
 
@@ -136,7 +292,7 @@ Testing tools:
 - Google Search Console
 - Browser Developer Tools
 
-### 7.2 Analytics Validation
+### 8.2 Analytics Validation
 
 Verify that tracking scripts load successfully and analytics tools correctly collect website usage data.
 
@@ -145,20 +301,20 @@ Testing tools:
 - Plausible Analytics
 - Microsoft Clarity
 
-### 7.3 Google Search Console Validation
+### 8.3 Google Search Console Validation
 
 Verify that the website is correctly registered and that Google can access its pages. Check that HTML Verification is successful and that the XML Sitemap has been submitted.
 
-### 7.4 Website Performance Validation
+### 8.4 Website Performance Validation
 
 Use Google Lighthouse to evaluate website performance, accessibility, SEO, and best practices.
 Evaluate the score, the target value is 90+ for all metrics.
 
-## 8. Privacy and Cookie Consent
+## 9. Privacy and Cookie Consent
 
 This section explains how the website protects visitors' privacy and how analytics tools collect information. It includes what data is collected, how cookies are used, and how visitors can control their privacy settings. The goal is to protect visitor information and follow privacy laws. In the EU/EEA these regulations include the General Data Protection Regulation (GDPR) and the ePrivacy Directive.
 
-### 8.1 Data Collection
+### 9.1 Data Collection
 
 This project uses the following tools to understand how users interact with the website and how it shows up in search engines:
 
@@ -175,15 +331,15 @@ This project uses the following tools to understand how users interact with the 
 
 IMPORTANT! Information collected should be restricted to only these purposes.
 
-### 8.2 Cookies
+### 9.2 Cookies
 
-#### 8.2.1 Usage
+#### 9.2.1 Usage
 
 Plausible: Does not use cookies. Privacy friendly design.
 Clarity: uses cookies. Needs settings for consent and privacy.
 Search Console: does not use cookies or track individual visitors.
 
-#### 8.2.2 Consent
+#### 9.2.2 Consent
 
 Visitors should be able to choose whether they accept or reject non-essential cookies when consent is required.
 
@@ -194,11 +350,11 @@ Visitors should be able to choose whether they accept or reject non-essential co
 - Remember the visitor's cookie preferences.
 - Allow visitors to use the website even if they reject non-essential cookies.
 
-### 8.3 GDPR Compliance
+### 9.3 GDPR Compliance
 
 Refer to the [GDPR Checklist](https://gdpr.eu/checklist/) for an extensive list of the rules to protect visitors' personal information.
 
-#### 8.3.1 Key rules to keep visitor data safe
+#### 9.3.1 Key rules to keep visitor data safe
 
 - Avoid collecting personal information unless necessary.
 - Do not send sensitive information through analytics tools.
