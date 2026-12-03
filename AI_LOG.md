@@ -26,3 +26,10 @@ There are two ways to add your AI usage:
 - **Used for: Insight into common practices for content and structure of this documentation. Received a suggested structure of sections that I followed.**
 - **Changes made: Structured and filled out the contents of the documentation**
 - **Link: https://github.com/MissAdelliah/flavorcraft-agency-2/issues/25**
+
+### 3-12-2026 | Tomine | Claude
+
+- **Task: Write structured data / JSON-LD**
+- **Used for: Understanding how to map the ingredients and instructions into correct JSON-LD,including formatting the ingredients, and how to integrate a separate type (@Person) for the author key.**
+- **Changes made: Added relevant pieces of code to the SEO Implementations section of the documentation**
+- **Link: https://github.com/MissAdelliah/flavorcraft-agency-2/issues/8**
