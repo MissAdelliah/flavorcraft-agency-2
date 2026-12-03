@@ -33,6 +33,7 @@ This document covers SEO requirements and and overview of the tools that will be
 Plausible measures website traffic and visitor activity.
 
 Used to:
+
 - Monitor website visitors and page views
 - Identify traffic sources
 - See which pages are most popular
@@ -43,6 +44,7 @@ Used to:
 Microsoft Clarity measures user behavior on interaction with the website.
 
 Used to:
+
 - Record user sessions
 - Generate heatmaps
 - Identify interaction patterns
@@ -56,6 +58,7 @@ Used to:
 Google Search Console monitors how the website performs and is indexed in Google's search engine.
 
 Used to:
+
 - Monitor search impressions and clicks
 - Identify search queries
 - Find indexing problems
@@ -68,6 +71,7 @@ Used to:
 Google Lighthouse measures the technical quality of the website through performance, accessibility and SEO.
 
 Used to:
+
 - Evaluate page performance
 - Identify accessibility issues
 - Evaluate SEO implementation
@@ -76,7 +80,7 @@ Used to:
 
 Target: 90+ in all areas
 
-## 6. Configuration requirements
+## 6. Analytics Configuration Requirements
 
 ### 6.1 Plausible Analytics
 
@@ -127,15 +131,17 @@ Make sure to convey tests on deployed live page.
 Verify that the project meets expected standard of SEO. Use the SEO requirements section as a check list.
 
 Testing tools:
+
 - Google Lighthouse
 - Google Search Console
 - Browser Developer Tools
 
 ### 7.2 Analytics Validation
 
-Verify that tracking scripts load successfully and analytics tools correctly collect website usage data. 
+Verify that tracking scripts load successfully and analytics tools correctly collect website usage data.
 
 Testing tools:
+
 - Plausible Analytics
 - Microsoft Clarity
 
@@ -145,10 +151,10 @@ Verify that the website is correctly registered and that Google can access its p
 
 ### 7.4 Website Performance Validation
 
-Use Google Lighthouse to evaluate website performance, accessibility, SEO, and best practices. 
+Use Google Lighthouse to evaluate website performance, accessibility, SEO, and best practices.
 Evaluate the score, the target value is 90+ for all metrics.
 
-## 8. Privacy and Cookie Consent 
+## 8. Privacy and Cookie Consent
 
 This section explains how the website protects visitors' privacy and how analytics tools collect information. It includes what data is collected, how cookies are used, and how visitors can control their privacy settings. The goal is to protect visitor information and follow privacy laws. In the EU/EEA these regulations include the General Data Protection Regulation (GDPR) and the ePrivacy Directive.
 
@@ -156,16 +162,16 @@ This section explains how the website protects visitors' privacy and how analyti
 
 This project uses the following tools to understand how users interact with the website and how it shows up in search engines:
 
-| Tool               | What it does?            | Collects            |
-| ------------------ | ------------------------ | ------------------- |
-| Plausible          | Website traffic analysis | Visitor and page    |
-|                    |                          | view statistics     |
-| Clarity            | User behavior analysis   | Interaction data,   |
-|                    |                          | session recordings, | 
-|                    |                          | heatmapping         |
-| Search Console     | Search engine monitoring | Search performance, |
-|                    |                          | indexing, website   |
-|                    |                          | visibility          |
+| Tool           | What it does?            | Collects            |
+| -------------- | ------------------------ | ------------------- |
+| Plausible      | Website traffic analysis | Visitor and page    |
+|                |                          | view statistics     |
+| Clarity        | User behavior analysis   | Interaction data,   |
+|                |                          | session recordings, |
+|                |                          | heatmapping         |
+| Search Console | Search engine monitoring | Search performance, |
+|                |                          | indexing, website   |
+|                |                          | visibility          |
 
 IMPORTANT! Information collected should be restricted to only these purposes.
 
