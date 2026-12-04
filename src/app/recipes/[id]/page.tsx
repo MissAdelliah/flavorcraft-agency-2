@@ -1,4 +1,5 @@
 import getSingleRecipe from '@/services/api/getSingleRecipe';
+import FavoriteButton from '@/components/favorites/FavoriteButton';
 import { notFound } from 'next/navigation';
 
 interface RecipePageProps {
@@ -14,15 +15,16 @@ export default async function SingleRecipePage({ params }: RecipePageProps) {
 
   return (
     <article>
-      <div>
+      <div className="relative">
         {recipe.image?.url ? (
           <img src={recipe.image.url} alt={recipe.image.alt || recipe.title} />
         ) : (
           <div className="h-48 w-full bg-gray-100"></div>
         )}
+        <FavoriteButton className="absolute top-3 right-3" />
       </div>
       <div>
-        <h2>{recipe.title}</h2>
+        <h2 className="text-2xl font-bold">{recipe.title}</h2>
         <section>
           <p>Prep time: {recipe.prepTime} minutes</p>
           <p>Cook time: {recipe.cookTime} minutes</p>
