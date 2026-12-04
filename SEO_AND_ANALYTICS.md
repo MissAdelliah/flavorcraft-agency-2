@@ -167,9 +167,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 ```
 
-Recommended for OG is `height: 630` and `width: 1200`.
+- Recommended for OG is `height: 630` and `width: 1200`.
 
-- [Open Graph Documentation](https://nextjs.org/docs/app/guides/json-ld)
+[Open Graph Protocol](https://ogp.me/)
 
 ### 6.5 Structured Data / Schema.org Recipe and JSON-LD
 
@@ -224,13 +224,59 @@ export default async function Page({ params }) {
 
 ### 6.7 Sitemap.xml
 
+Sitemap.ts should be added to the project to help search engine crawlers index your site more efficiently. Next.js generates the XML when someone requests /sitemap.xml. Must be located in the root of the `app` directory. We choose dynamic rendering for lower maintenance and best fit for our website with many single recipe pages.
+
+```ts
+// Example from Next.js Docs
+import type { MetadataRoute } from 'next';
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: 'https://acme.com',
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 1,
+    },
+    {
+      url: 'https://acme.com/about',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://acme.com/blog',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    },
+  ];
+}
+```
+
+- [Sitemap Protocol](https://www.sitemaps.org/protocol.html)
+- [Next.js docs for Sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap)
+
 ### 6.8 Robots.txt
+
+Robots.txt should be added to the project to tell search engine crawlers which URLs they can access on your site. It must match the Robots Exclusion Standard, and must be placed in the root of the `app` directory. We choose to not include a `Disallow:` since FlavorCraft Labs has no non-pages.
+
+```txt
+// Example from Next.js Docs
+User-agent: *
+Allow: /
+
+Sitemap: https://acme.com/sitemap.xml
+```
+
+- [Next.js docs for Robots](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots)
 
 ## 6.9 SEO Test and Validation
 
 - View page source and check `<title>`, meta description, canonical and `og:` tags
-- Rich Results Test (search.google.com/test/rich-results) for Recipe data
-- Open `/sitemap.xml` and `/robots.txt` on the deployed site
+- Check that private pages (favorites, settings, login) have `noindex`
+- [Rich Results Test](search.google.com/test/rich-results) for Recipe data
+- Open `/sitemap.xml` and confirm it lists the recipe pages with the production domain
+- Open `/robots.txt` on the deployed site and confirm the rules and `Sitemap:` URL are correct
 - Google Search Console: confirm the sitemap is accepted and pages are indexed
 
 ## 7. Analytics Configuration Requirements
