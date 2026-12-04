@@ -94,11 +94,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://flavorcraft-agency-2.vercel.app/'),
   title: 'FlavorCraft Labs',
   description: 'Smart recipe discovery',
+  robots: { index: false, follow: false },
 };
 ```
 
 - `metadataBase` is the base URL that turns relative URLs in metadata (canonical URLs, Open Graph images) into absolute ones. It must be set to the production domain.
 - src/app/layout.tsx sets a default/fallback for title and description.
+- `robots:` default is indexed, so robots should only be added to pages you don't want indexed. `index` instructs whether the crawlers index the page, and `follow` instructs whether the crawlers follow the links on this page to discover other pages.
 
 - [Next.js Metadata Documentation](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
 
@@ -139,7 +141,7 @@ export const metadata: Metadata = {
 };
 ```
 
-### 6.4 Open Graph Metadata
+### 6.3 Open Graph Metadata
 
 In page.tsx add the following to metadata with generateMetadata (or create a static one):
 
@@ -170,6 +172,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 - Recommended for OG is `height: 630` and `width: 1200`.
 
 [Open Graph Protocol](https://ogp.me/)
+
+### 6.4 Canonical URLs
+
+Canonical URLs tell search engines which URL is the preferred version of a page. Requires `metadataBase` (see 6.1) to resolve the relative path to a full URL.
+
+```tsx
+alternates: {
+  canonical: `/recipes/${id}`;
+}
+```
 
 ### 6.5 Structured Data / Schema.org Recipe and JSON-LD
 
@@ -222,7 +234,7 @@ export default async function Page({ params }) {
 
 - [Next.js Documentation on JSON-LD](https://nextjs.org/docs/app/guides/json-ld)
 
-### 6.7 Sitemap.xml
+### 6.6 Sitemap.xml
 
 Sitemap.ts should be added to the project to help search engine crawlers index your site more efficiently. Next.js generates the XML when someone requests /sitemap.xml. Must be located in the root of the `app` directory. We choose dynamic rendering for lower maintenance and best fit for our website with many single recipe pages.
 
@@ -256,7 +268,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 - [Sitemap Protocol](https://www.sitemaps.org/protocol.html)
 - [Next.js docs for Sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap)
 
-### 6.8 Robots.txt
+### 6.7 Robots.txt
 
 Robots.txt should be added to the project to tell search engine crawlers which URLs they can access on your site. It must match the Robots Exclusion Standard, and must be placed in the root of the `app` directory. We choose to not include a `Disallow:` since FlavorCraft Labs has no non-pages.
 
@@ -270,7 +282,7 @@ Sitemap: https://acme.com/sitemap.xml
 
 - [Next.js docs for Robots](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots)
 
-## 6.9 SEO Test and Validation
+## 6.8 SEO Test and Validation
 
 - View page source and check `<title>`, meta description, canonical and `og:` tags
 - Check that private pages (favorites, settings, login) have `noindex`
