@@ -20,6 +20,13 @@ There are two ways to add your AI usage:
 
 ## Entries
 
+### 1-12-2026 | Tomine | Claude
+
+- **Task:** Write SEO and Analytics documentation in SEO_AND_ANALYTICS.md
+- **Used for:** Insight into common practices for content and structure of this documentation. Received a suggested structure of sections that I followed.
+- **Changes made:** Structured and filled out the contents of the documentation
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/25
+
 ### 01-12-2026 | Priscilla | Claude.ai
 
 - **Task:** #18 - Implement Noroff Recipe API Integration
@@ -47,3 +54,51 @@ There are two ways to add your AI usage:
 - **Used for:** Integration code examples and code review.
 - **Changes made:** Combined the filters in `filterRecipes()`, connected `RecipeBrowser` to the homepage and existing recipe feed, and removed duplicate category options caused by differences in capitalization.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19
+### 3-12-2026 | Tomine | Claude
+
+- **Task:** Write structured data / JSON-LD
+- **Used for:** Understanding how to map the ingredients and instructions into correct JSON-LD,including formatting the ingredients, and how to integrate a separate type (@Person) for the author key.
+- **Changes made:** Added relevant pieces of code to the SEO Implementations section of the documentation
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/8
+### 02.12.2026 | Priscilla | Claude.ai
+
+- Task: #20 - Implement Dynamic Recipe Rendering
+- Used for: Basic styling of recipe card while waiting for the design
+- Changes made: Added basic styling to the RecipeCard component
+- Link to AI chat: https://claude.ai/share/90d3e9e3-7d6b-48a4-a267-d4c78ae93512 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/29
+
+### 02.12.2026 | Priscilla | Claude.ai
+
+- Task: #20 - Implement Dynamic Recipe Rendering
+- Used for: Debugging
+- Changes made: Made image.url optional with a fallback. Got error because I did not have image as optional, and some of the recipes does not have an image
+- Link to AI chat: https://claude.ai/share/c59fe530-fbb9-487e-bc0d-7a26d56ece2b PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/29
+
+### 02.12.2026 | Priscilla | Claude.ai
+
+- Task: #20 - Implement Dynamic Recipe Rendering
+- Used for: Checking homepage structure and how to prepare it for adding SearchBar and CategoryFiltering
+- Changes made: Not made changes yet, but am aware that changes need to be made when putting everything together
+- Link to AI chat: https://claude.ai/share/259a6d39-cbf6-45d3-8ff6-102f7b02a710 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/29
+
+### 03.12.2026 | Priscilla | Claude.ai
+
+- Task: #31 - Implement Single Recipe Page - Core functionality
+- Used for: Quickly make a loading spinner animation
+- Changes made: Added loading spinner, and learned about how loading.tsx works in Next.js
+- Link to AI chat: https://claude.ai/share/d6cd42f6-b35f-43d9-850a-32def2c9ee82 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/34
+
+### 04.12.2026 | Priscilla | Claude.ai
+
+- Task: #31 - Implement Single Recipe Page - Core functionality
+- Used for: Error debugging, which resulted in help with displaying ingredients list
+- Changes made: Instead of {recipe.ingredients} i mapped over the ingredients array and created a <ul> with a list of the ingredients
+- Link to AI chat: https://claude.ai/share/3150d13d-0650-49fa-8973-c4c402e71194 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/34
+
+### 04.12.2026 | Priscilla | Claude.ai
+
+- Task: #31 - Implement Single Recipe Page - Core functionality
+- Used for: Understanding the structure of creating the “favorites” button with functionality
+- Changes made: I made only the visual “favorite” button component, without any functionality, but gained understanding of what needs to be done when the functionality is implemented
+- Link to AI chat: https://claude.ai/share/d1d6bf75-ab12-40ae-b051-2a3d43c1d484
+  https://claude.ai/share/fbc5d786-485c-43b1-a608-706e4a2688a1 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/34
