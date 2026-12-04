@@ -1,21 +1,24 @@
 import { Recipe } from '@/types/recipe';
+import FavoriteButton from '../favorites/FavoriteButton';
 import Link from 'next/link';
 
 export default function RecipeCard({ recipe }: { recipe: Recipe }) {
   const totalTime = recipe.prepTime + recipe.cookTime;
 
   return (
-    <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <article className="relative overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <Link href={`/recipes/${recipe.id}`} className="block">
-        {recipe.image?.url ? (
-          <img
-            src={recipe.image.url}
-            alt={recipe.image.alt}
-            className="h-48 w-full object-cover"
-          />
-        ) : (
-          <div className="h-48 w-full bg-gray-100"></div>
-        )}
+        <div>
+          {recipe.image?.url ? (
+            <img
+              src={recipe.image.url}
+              alt={recipe.image.alt}
+              className="h-48 w-full object-cover"
+            />
+          ) : (
+            <div className="h-48 w-full bg-gray-100"></div>
+          )}
+        </div>
 
         <div className="p-4">
           <p className="text-xs font-medium tracking-wide text-gray-500 uppercase">
@@ -39,6 +42,7 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
           </ul>
         </div>
       </Link>
+      <FavoriteButton className="absolute top-3 right-3" />
     </article>
   );
 }
