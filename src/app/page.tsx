@@ -1,17 +1,20 @@
-import RecipeFeed from '@/components/recipes/RecipeFeed';
+import RecipeBrowser from '@/components/recipes/RecipeBrowser';
 import getAllRecipes from '@/services/api/getAllRecipes';
+import type { Recipe } from '@/types/recipe';
 
 export default async function Home() {
-  try {
-    const recipes = await getAllRecipes();
+  let recipes: Recipe[];
 
-    return (
-      <div className="mx-auto max-w-6xl px-6 py-8">
-        <h1>FlavorCraft Labs</h1>
-        <RecipeFeed recipes={recipes} />
-      </div>
-    );
+  try {
+    recipes = await getAllRecipes();
   } catch {
     return <p>Could not load recipes.</p>;
   }
+
+  return (
+    <div className="mx-auto max-w-6xl px-6 py-8">
+      <h1>FlavorCraft Labs</h1>
+      <RecipeBrowser recipes={recipes} />
+    </div>
+  );
 }
