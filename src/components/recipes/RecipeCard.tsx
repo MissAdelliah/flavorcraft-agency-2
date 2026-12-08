@@ -1,8 +1,12 @@
-import { Recipe } from '@/types/recipe';
+import type { RecipeBrowserRecipe } from '@/types/recipe';
 import FavoriteButton from '../favorites/FavoriteButton';
 import Link from 'next/link';
 
-export default function RecipeCard({ recipe }: { recipe: Recipe }) {
+export default function RecipeCard({
+  recipe,
+}: {
+  recipe: RecipeBrowserRecipe;
+}) {
   const totalTime = recipe.prepTime + recipe.cookTime;
 
   return (

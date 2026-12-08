@@ -41,6 +41,19 @@ There are two ways to add your AI usage:
 - **Changes made:** - Add BASE_URL in separate file, cache API response (for 1h) for better Lighthouse Performance score and fewer API requests
 - **Link:** AI-chat: https://claude.ai/share/0549ac70-c15f-4a03-8ceb-20502aca3406, PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/24
 
+### 03-12-2026 | Nicklas | ChatGPT
+
+- **Task:** #19 - Implement Recipe Search & Filtering Logic
+- **Used for:** Guidance, code examples, and test cases using sample recipes.
+- **Changes made:** Added and tested reusable functions for case-insensitive title search and filtering by category, ingredient, and dietary tag.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19
+
+### 04-12-2026 | Nicklas | ChatGPT
+
+- **Task:** #19 - Implement Recipe Search & Filtering Logic
+- **Used for:** Integration code examples and code review.
+- **Changes made:** Combined the filters in `filterRecipes()`, connected `RecipeBrowser` to the homepage and existing recipe feed, and removed duplicate category options caused by differences in capitalization.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19
 ### 3-12-2026 | Tomine | Claude
 
 - **Task:** Write structured data / JSON-LD
@@ -89,3 +102,10 @@ There are two ways to add your AI usage:
 - Changes made: I made only the visual “favorite” button component, without any functionality, but gained understanding of what needs to be done when the functionality is implemented
 - Link to AI chat: https://claude.ai/share/d1d6bf75-ab12-40ae-b051-2a3d43c1d484
   https://claude.ai/share/fbc5d786-485c-43b1-a608-706e4a2688a1 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/34
+
+### 08-12-2026 | Nicklas | GitHub Copilot
+
+- **Task:** #19 - Fix recipe search and filtering findings in PR #33
+- **Used for:** Fixing the homepage build error, category normalization, and recipe data passed to RecipeBrowser.
+- **Changes made:** Removed the duplicate RecipeFeed block, trimmed recipe categories before comparison, and mapped recipes to only the fields used by browsing and cards.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19 and https://github.com/MissAdelliah/flavorcraft-agency-2/pull/33
