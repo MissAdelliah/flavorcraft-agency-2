@@ -1,48 +1,44 @@
-import RecipeBrowser from '@/components/recipes/RecipeBrowser';
-import getAllRecipes from '@/services/api/getAllRecipes';
-import type { Recipe, RecipeBrowserRecipe } from '@/types/recipe';
+import Link from 'next/link';
 
-export default async function Home() {
-  let recipes: Recipe[];
-
-  try {
-    recipes = await getAllRecipes();
-  } catch {
-    return <p>Could not load recipes.</p>;
-  }
-
-  const recipeBrowserRecipes: RecipeBrowserRecipe[] = recipes.map(
-    ({
-      id,
-      title,
-      description,
-      prepTime,
-      cookTime,
-      servings,
-      difficulty,
-      category,
-      ingredients,
-      tags,
-      image,
-    }) => ({
-      id,
-      title,
-      description,
-      prepTime,
-      cookTime,
-      servings,
-      difficulty,
-      category,
-      ingredients: ingredients.map(({ name }) => ({ name })),
-      tags,
-      image: image ? { url: image.url, alt: image.alt } : null,
-    }),
-  );
-
+export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-8">
-      <h1>FlavorCraft Labs</h1>
-      <RecipeBrowser recipes={recipeBrowserRecipes} />
+    <div>
+      <section>
+        <h1 className="font-bold">The art of cooking</h1>
+        <p>Find your next favorite dish.</p>
+        <Link
+          href="/recipes"
+          className="rounded bg-orange-500 px-2 py-1 text-white hover:bg-orange-600"
+        >
+          Explore Recipes
+        </Link>
+      </section>
+
+      <section className="mt-3">
+        <h2 className="font-bold">Story of FlavorCraft</h2>
+        <p>About section coming soon.</p>
+      </section>
+
+      <section className="mt-3">
+        <h2 className="font-bold">Our Featured Meals</h2>
+        <p>Featured meals coming soon.</p>
+        <Link
+          href="/recipes"
+          className="rounded bg-orange-500 px-2 py-1 text-white hover:bg-orange-600"
+        >
+          See all
+        </Link>
+      </section>
+
+      <section className="mt-3">
+        <h2 className="font-bold">Want to post your own recipes?</h2>
+        <p>Coming soon.</p>
+      </section>
+
+      <section className="mt-3">
+        <h2 className="font-bold">What Our Clients Are Saying</h2>
+        <p>Testimonials coming soon.</p>
+      </section>
     </div>
   );
 }
