@@ -102,3 +102,10 @@ There are two ways to add your AI usage:
 - Changes made: I made only the visual “favorite” button component, without any functionality, but gained understanding of what needs to be done when the functionality is implemented
 - Link to AI chat: https://claude.ai/share/d1d6bf75-ab12-40ae-b051-2a3d43c1d484
   https://claude.ai/share/fbc5d786-485c-43b1-a608-706e4a2688a1 PR: https://github.com/MissAdelliah/flavorcraft-agency-2/pull/34
+
+### 08-12-2026 | Nicklas | GitHub Copilot
+
+- **Task:** #19 - Fix recipe search and filtering findings in PR #33
+- **Used for:** Fixing the homepage build error, category normalization, and recipe data passed to RecipeBrowser.
+- **Changes made:** Removed the duplicate RecipeFeed block, trimmed recipe categories before comparison, and mapped recipes to only the fields used by browsing and cards.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19 and https://github.com/MissAdelliah/flavorcraft-agency-2/pull/33

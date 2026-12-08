@@ -9,6 +9,6 @@ export function filterRecipesByCategory<T extends { category: string }>(
   }
 
   return recipes.filter(
-    (recipe) => recipe.category.toLowerCase() === normalizedCategory,
+    (recipe) => recipe.category.trim().toLowerCase() === normalizedCategory,
   );
 }

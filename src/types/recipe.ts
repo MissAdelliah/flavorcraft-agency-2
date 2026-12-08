@@ -45,6 +45,22 @@ export interface Recipe {
   updated: string;
 }
 
+export type RecipeBrowserRecipe = Pick<
+  Recipe,
+  | 'id'
+  | 'title'
+  | 'description'
+  | 'prepTime'
+  | 'cookTime'
+  | 'servings'
+  | 'difficulty'
+  | 'category'
+  | 'tags'
+> & {
+  ingredients: Pick<Ingredient, 'name'>[];
+  image: Pick<Media, 'url' | 'alt'> | null;
+};
+
 export interface Meta {
   isFirstPage: boolean;
   isLastPage: boolean;

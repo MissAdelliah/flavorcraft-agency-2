@@ -1,8 +1,8 @@
 import RecipeCard from './RecipeCard';
-import type { Recipe } from '@/types/recipe';
+import type { RecipeBrowserRecipe } from '@/types/recipe';
 
 type RecipeFeedProps = {
-  recipes: Recipe[];
+  recipes: RecipeBrowserRecipe[];
 };
 
 export default function RecipeFeed({ recipes }: RecipeFeedProps) {

@@ -1,4 +1,3 @@
-import type { Recipe } from '../../types/recipe';
 import { filterRecipesByCategory } from './filterRecipesByCategory';
 import { filterRecipesByDietaryTag } from './filterRecipesByDietaryTag';
 import { filterRecipesByIngredient } from './filterRecipesByIngredient';
@@ -12,7 +11,12 @@ type RecipeFilters = {
 };
 
 export function filterRecipes<
-  T extends Pick<Recipe, 'title' | 'category' | 'ingredients' | 'tags'>,
+  T extends {
+    title: string;
+    category: string;
+    ingredients: { name: string }[];
+    tags: string[];
+  },
 >(
   recipes: T[],
   { query = '', category, ingredient, dietaryTag }: RecipeFilters = {},

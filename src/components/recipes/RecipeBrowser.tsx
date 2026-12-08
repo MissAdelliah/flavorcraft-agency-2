@@ -1,11 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import type { Recipe } from '@/types/recipe';
+import type { RecipeBrowserRecipe } from '@/types/recipe';
 import { filterRecipes } from '@/utils/recipes/filterRecipes';
 import RecipeFeed from './RecipeFeed';
 
-export default function RecipeBrowser({ recipes }: { recipes: Recipe[] }) {
+export default function RecipeBrowser({
+  recipes,
+}: {
+  recipes: RecipeBrowserRecipe[];
+}) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [ingredient, setIngredient] = useState('');
