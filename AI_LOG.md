@@ -20,7 +20,7 @@ There are two ways to add your AI usage:
 
 ## Entries
 
-### 1-12-2026 | Tomine | Claude
+### 01-12-2026 | Tomine | Claude
 
 - **Task:** Write SEO and Analytics documentation in SEO_AND_ANALYTICS.md
 - **Used for:** Insight into common practices for content and structure of this documentation. Received a suggested structure of sections that I followed.
@@ -54,12 +54,14 @@ There are two ways to add your AI usage:
 - **Used for:** Integration code examples and code review.
 - **Changes made:** Combined the filters in `filterRecipes()`, connected `RecipeBrowser` to the homepage and existing recipe feed, and removed duplicate category options caused by differences in capitalization.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19
-### 3-12-2026 | Tomine | Claude
+
+### 03-12-2026 | Tomine | Claude
 
 - **Task:** Write structured data / JSON-LD
 - **Used for:** Understanding how to map the ingredients and instructions into correct JSON-LD,including formatting the ingredients, and how to integrate a separate type (@Person) for the author key.
 - **Changes made:** Added relevant pieces of code to the SEO Implementations section of the documentation
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/8
+
 ### 02.12.2026 | Priscilla | Claude.ai
 
 - Task: #20 - Implement Dynamic Recipe Rendering
@@ -109,3 +111,10 @@ There are two ways to add your AI usage:
 - **Used for:** Fixing the homepage build error, category normalization, and recipe data passed to RecipeBrowser.
 - **Changes made:** Removed the duplicate RecipeFeed block, trimmed recipe categories before comparison, and mapped recipes to only the fields used by browsing and cards.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/19 and https://github.com/MissAdelliah/flavorcraft-agency-2/pull/33
+
+### 09-12-2026 | Tomine | ChatGPT
+
+- **Task:** Improve SEO and analytics documentation based on feedback on tickets in review.
+- **Used for:** Identifying possible technical limitations regarding the SEO and analytics plan.
+- **Changes made:** Added relevant suggested technical limitations to SEO_AND_ANALYTICS.md.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/8 and https://github.com/MissAdelliah/flavorcraft-agency-2/issues/25
