@@ -46,9 +46,22 @@ This document covers SEO requirements and and overview of the tools that will be
 - Google Search Console data depends on Google's crawling and indexing processes and may not be available immediately
 - Lighthouse scores may vary depending on network conditions, device performance and testing environment
 
-## 4. Analytics Tools
+## 4. User behaviour tracking objectives
 
-### 4.1 Plausible Analytics
+The purpose of using analytics tools is to track user behavior that gives us useful information about the following:
+
+- Find out which recipe pages and content attract the most visitors
+- Map which elements users interact with most frequently
+- Understand how users navigate between pages on the website
+- See interaction through scrolling and clicking behavior
+- Identify usability issues, if some areas or elements are causing frustration or unexpected behavior
+- Map the website's traffic sources
+
+This way we can understand how visitors interact with the website, identify popular content and discover potential usability issues, and improve our application accordingly.
+
+## 5. Analytics Tools
+
+### 5.1 Plausible Analytics
 
 Plausible measures website traffic and visitor activity.
 
@@ -59,7 +72,7 @@ Used to:
 - See which pages are most popular
 - Track custom events and conversions
 
-### 4.2 Microsoft Clarity
+### 5.2 Microsoft Clarity
 
 Microsoft Clarity measures user behavior on interaction with the website.
 
@@ -71,9 +84,9 @@ Used to:
 - Discover usability issues
 - Understand where users click and scroll
 
-## 5. Search Engine Monitoring
+## 6. Search Engine Monitoring
 
-### 5.1 Google Search Console
+### 6.1 Google Search Console
 
 Google Search Console monitors how the website performs and is indexed in Google's search engine.
 
@@ -84,9 +97,9 @@ Used to:
 - Find indexing problems
 - Submit XML sitemaps
 
-## 6. Website Auditing
+## 7. Website Auditing
 
-### 6.1 Google Lighthouse
+### 7.1 Google Lighthouse
 
 Google Lighthouse measures the technical quality of the website through performance, accessibility and SEO.
 
@@ -100,9 +113,9 @@ Used to:
 
 Target: 90+ in all areas
 
-## 7. SEO Implementation
+## 8. SEO Implementation
 
-### 7.1 Base configuration in the Root Layout
+### 8.1 Base configuration in the Root Layout
 
 Set site-wide defaults once in the root layout. Individual pages build on or override these.
 
@@ -124,7 +137,7 @@ export const metadata: Metadata = {
 
 - [Next.js Metadata Documentation](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
 
-### 7.2 DYnamic Page Titles and Meta Descriptions
+### 8.2 DYnamic Page Titles and Meta Descriptions
 
 Override metadata per page to get unique ones.
 
@@ -161,7 +174,7 @@ export const metadata: Metadata = {
 };
 ```
 
-### 7.3 Open Graph Metadata
+### 8.3 Open Graph Metadata
 
 In page.tsx add the following to metadata with generateMetadata (or create a static one):
 
@@ -194,7 +207,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 [Open Graph Protocol](https://ogp.me/)
 
-### 7.4 Canonical URLs
+### 8.4 Canonical URLs
 
 Canonical URLs tell search engines which URL is the preferred version of a page. Requires `metadataBase` (see 6.1) to resolve the relative path to a full URL.
 
@@ -204,7 +217,7 @@ alternates: {
 }
 ```
 
-### 7.5 Structured Data / Schema.org Recipe and JSON-LD
+### 8.5 Structured Data / Schema.org Recipe and JSON-LD
 
 Render structured data as a <script> tag in your layout.js or page.js components.
 
@@ -253,7 +266,7 @@ export default async function Page({ params }) {
 
 - [Next.js Documentation on JSON-LD](https://nextjs.org/docs/app/guides/json-ld)
 
-### 7.6 Sitemap.xml
+### 8.6 Sitemap.xml
 
 Sitemap.ts should be added to the project to help search engine crawlers index your site more efficiently. Next.js generates the XML when someone requests /sitemap.xml. Must be located in the root of the `app` directory. We choose dynamic rendering for lower maintenance and best fit for our website with many single recipe pages.
 
@@ -287,7 +300,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 - [Sitemap Protocol](https://www.sitemaps.org/protocol.html)
 - [Next.js docs for Sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap)
 
-### 7.7 Robots.txt
+### 8.7 Robots.txt
 
 Robots.txt should be added to the project to tell search engine crawlers which URLs they can access on your site. It must match the Robots Exclusion Standard, and must be placed in the root of the `app` directory. We choose to not include a `Disallow:` since FlavorCraft Labs has no non-pages.
 
@@ -301,7 +314,7 @@ Sitemap: https://acme.com/sitemap.xml
 
 - [Next.js docs for Robots](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots)
 
-## 7.8 SEO Test and Validation
+## 8.8 SEO Test and Validation
 
 - View page source and check `<title>`, meta description, canonical and `og:` tags
 - Check that private pages (favorites, settings, login) have `noindex`
@@ -310,9 +323,9 @@ Sitemap: https://acme.com/sitemap.xml
 - Open `/robots.txt` on the deployed site and confirm the rules and `Sitemap:` URL are correct
 - Google Search Console: confirm the sitemap is accepted and pages are indexed
 
-## 8. Analytics Configuration Requirements
+## 9. Analytics Configuration Requirements
 
-### 8.1 Plausible Analytics
+### 9.1 Plausible Analytics
 
 Install tracking script in <head> of src/app/layout.tsx
 
@@ -325,7 +338,7 @@ Install tracking script in <head> of src/app/layout.tsx
 </script>
 ```
 
-### 8.2 Microsoft Clarity
+### 9.2 Microsoft Clarity
 
 Install tracking script in <head> of src/app/layout.tsx
 
@@ -340,7 +353,7 @@ Install tracking script in <head> of src/app/layout.tsx
 </script>
 ```
 
-### 8.3 Google Search Console
+### 9.3 Google Search Console
 
 Add verification tag to <head> of src/app/layout.tsx
 
@@ -351,15 +364,15 @@ Add verification tag to <head> of src/app/layout.tsx
 />
 ```
 
-### 8.4 Google Lighthouse
+### 9.4 Google Lighthouse
 
 Available through Chrome DevTools. No tracking script needed.
 
-## 9. Testing and Validation
+## 10. Testing and Validation
 
 Make sure to convey tests on deployed live page.
 
-### 9.1 SEO Validation
+### 10.1 SEO Validation
 
 Verify that the project meets expected standard of SEO. Use the SEO requirements section as a check list.
 
@@ -369,7 +382,7 @@ Testing tools:
 - Google Search Console
 - Browser Developer Tools
 
-### 9.2 Analytics Validation
+### 10.2 Analytics Validation
 
 Verify that tracking scripts load successfully and analytics tools correctly collect website usage data.
 
@@ -378,20 +391,20 @@ Testing tools:
 - Plausible Analytics
 - Microsoft Clarity
 
-### 9.3 Google Search Console Validation
+### 10.3 Google Search Console Validation
 
 Verify that the website is correctly registered and that Google can access its pages. Check that HTML Verification is successful and that the XML Sitemap has been submitted.
 
-### 9.4 Website Performance Validation
+### 10.4 Website Performance Validation
 
 Use Google Lighthouse to evaluate website performance, accessibility, SEO, and best practices.
 Evaluate the score, the target value is 90+ for all metrics.
 
-## 10. Privacy and Cookie Consent
+## 11. Privacy and Cookie Consent
 
 This section explains how the website protects visitors' privacy and how analytics tools collect information. It includes what data is collected, how cookies are used, and how visitors can control their privacy settings. The goal is to protect visitor information and follow privacy laws. In the EU/EEA these regulations include the General Data Protection Regulation (GDPR) and the ePrivacy Directive.
 
-### 10.1 Data Collection
+### 11.1 Data Collection
 
 This project uses the following tools to understand how users interact with the website and how it shows up in search engines:
 
@@ -408,15 +421,15 @@ This project uses the following tools to understand how users interact with the 
 
 IMPORTANT! Information collected should be restricted to only these purposes.
 
-### 10.2 Cookies
+### 11.2 Cookies
 
-#### 10.2.1 Usage
+#### 11.2.1 Usage
 
 Plausible: Does not use cookies. Privacy friendly design.
 Clarity: uses cookies. Needs settings for consent and privacy.
 Search Console: does not use cookies or track individual visitors.
 
-#### 10.2.2 Consent
+#### 11.2.2 Consent
 
 Visitors should be able to choose whether they accept or reject non-essential cookies when consent is required.
 
@@ -427,11 +440,11 @@ Visitors should be able to choose whether they accept or reject non-essential co
 - Remember the visitor's cookie preferences.
 - Allow visitors to use the website even if they reject non-essential cookies.
 
-### 10.3 GDPR Compliance
+### 11.3 GDPR Compliance
 
 Refer to the [GDPR Checklist](https://gdpr.eu/checklist/) for an extensive list of the rules to protect visitors' personal information.
 
-#### 10.3.1 Key rules to keep visitor data safe
+#### 11.3.1 Key rules to keep visitor data safe
 
 - Avoid collecting personal information unless necessary.
 - Do not send sensitive information through analytics tools.
