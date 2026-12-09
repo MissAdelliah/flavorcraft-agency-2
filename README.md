@@ -246,6 +246,26 @@ The application will undergo manual and automated testing to ensure functionalit
 - Perform regression testing when new features are introduced.
 - Aim for Lighthouse scores of 90+ in Performance, Accessibility and SEO.
 
+## SEO and Analytics
+
+This application will include SEO optimizations and analytics tools to improve search engine visibility and understand website usage.
+
+For implementation, technical requirements, privacy regulations and testing/validation regarding SEO and analytics, refer to the specified [documentation](/SEO_AND_ANALYTICS.md).
+
+### SEO
+
+- Dynamic page titles and meta descriptions
+- Canonical URLs and Open Graph metadata
+- Structured data with Schema.org JSON-LD for recipes
+- Sitemap.xml and robots.txt
+- SEO validation with Google Lighthouse and Google Search Console
+
+### Analytics
+
+- Plausible Analytics: Website traffic, page views, traffic sources and custom events
+- Microsoft Clarity: User interactions, session recordings and heatmaps
+- Google Search Console: Search performance, indexing and search visibility
+
 ## Documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines, Git workflow, coding standards and team collaboration.
