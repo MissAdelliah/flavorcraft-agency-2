@@ -27,7 +27,7 @@ export async function generateMetadata({
     openGraph: {
       title: recipe.title,
       description: recipe.description,
-      url: `/recipes/${recipe.id}`,
+      url: `/recipes/${id}`,
       siteName: 'FlavorCraft Labs',
       type: 'article',
       images: [
