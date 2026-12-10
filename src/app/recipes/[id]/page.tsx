@@ -30,14 +30,16 @@ export async function generateMetadata({
       url: `/recipes/${id}`,
       siteName: 'FlavorCraft Labs',
       type: 'article',
-      images: [
-        {
-          url: recipe.image.url,
-          alt: recipe.image.alt,
-          width: 1200,
-          height: 630,
-        },
-      ],
+      images: recipe.image?.url
+        ? [
+            {
+              url: recipe.image.url,
+              alt: recipe.image.alt || recipe.title,
+              width: 1200,
+              height: 630,
+            },
+          ]
+        : [],
     },
   };
 }
