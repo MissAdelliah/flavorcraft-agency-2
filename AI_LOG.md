@@ -118,3 +118,10 @@ There are two ways to add your AI usage:
 - **Used for:** Identifying possible technical limitations regarding the SEO and analytics plan.
 - **Changes made:** Added relevant suggested technical limitations to SEO_AND_ANALYTICS.md.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/8 and https://github.com/MissAdelliah/flavorcraft-agency-2/issues/25
+
+### 10-12-2026 | Priscilla | Claude.ai
+
+- **Task:** Add styling to RecipeCard component in accordance with the design
+- **Used for:** Add styling to match layout from the design. Generate SVG for icons. Add conditional colors on difficulty data.
+- **Changes made:** Styling added to the RecipeCard component
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/42
