@@ -42,7 +42,7 @@ export default async function Home() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-8">
+    <div className="mx-auto max-w-7xl px-6 py-8">
       <h1>FlavorCraft Labs</h1>
       <RecipeBrowser recipes={recipeBrowserRecipes} />
     </div>
