@@ -24,6 +24,7 @@ export default async function Home() {
       ingredients,
       tags,
       image,
+      owner,
     }) => ({
       id,
       title,
@@ -36,6 +37,7 @@ export default async function Home() {
       ingredients: ingredients.map(({ name }) => ({ name })),
       tags,
       image: image ? { url: image.url, alt: image.alt } : null,
+      owner: owner ? { name: owner.name } : null,
     }),
   );
 
