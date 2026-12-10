@@ -1,6 +1,25 @@
 import RecipeBrowser from '@/components/recipes/RecipeBrowser';
 import getAllRecipes from '@/services/api/getAllRecipes';
 import type { Recipe, RecipeBrowserRecipe } from '@/types/recipe';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'All Recipes | FlavorCraft Labs',
+  description:
+    'Discover all recipes at FlavorCraft Labs. Browse through a variety of delicious recipes and get inspired.',
+  alternates: {
+    canonical: '/recipes',
+  },
+  openGraph: {
+    title: 'All Recipes | FlavorCraft Labs',
+    description:
+      'Discover all recipes at FlavorCraft Labs. Browse through a variety of delicious recipes and get inspired.',
+    url: '/recipes',
+    siteName: 'FlavorCraft Labs',
+    type: 'website',
+    images: ['/logo.png'],
+  },
+};
 
 export default async function Home() {
   let recipes: Recipe[];

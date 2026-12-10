@@ -124,10 +124,10 @@ Set site-wide defaults once in the root layout. Individual pages build on or ove
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://flavorcraft-agency-2.vercel.app/'),
+  metadataBase: new URL('https://flavorcraft-agency-2.vercel.app'),
   title: 'FlavorCraft Labs',
   description: 'Smart recipe discovery',
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 ```
 
@@ -157,7 +157,7 @@ export async function generateMetadata({
 
   return {
     title: recipe.title,
-    description: recipe.summary,
+    description: recipe.description,
   };
 }
 ```
@@ -189,7 +189,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/recipes/${recipe.id}`,
       siteName: 'FlavorCraft Labs',
       type: 'article',
-      publishedTime: recipe.created,
       images: [
         {
           url: recipe.image.url,
@@ -219,7 +218,7 @@ alternates: {
 
 ### 8.5 Structured Data / Schema.org Recipe and JSON-LD
 
-Render structured data as a <script> tag in your layout.js or page.js components.
+Render structured data as a `<script>` tag in your layout.js or page.js component. We will only be using structured data for the single recipe page.
 
 ```tsx
 export default async function Page({ params }) {

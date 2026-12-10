@@ -2,8 +2,17 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://flavorcraft-agency-2.vercel.app'),
   title: 'FlavorCraft Labs',
   description: 'Smart recipe discovery',
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: 'FlavorCraft Labs',
+    description: 'Smart recipe discovery',
+    siteName: 'FlavorCraft Labs',
+    type: 'website',
+    images: ['/logo.png'],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
