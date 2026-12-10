@@ -6,13 +6,9 @@ export const metadata: Metadata = {
   title: 'FlavorCraft Labs',
   description: 'Smart recipe discovery',
   robots: { index: true, follow: true },
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: 'FlavorCraft Labs',
     description: 'Smart recipe discovery',
-    url: '/',
     siteName: 'FlavorCraft Labs',
     type: 'website',
     images: ['/logo.png'],

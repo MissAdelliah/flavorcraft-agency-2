@@ -1,4 +1,19 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'FlavorCraft Labs',
+    description: 'Smart recipe discovery',
+    url: '/',
+    siteName: 'FlavorCraft Labs',
+    type: 'website',
+    images: ['/logo.png'],
+  },
+};
 
 export default function HomePage() {
   return (
