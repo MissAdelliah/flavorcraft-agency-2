@@ -8,6 +8,16 @@ const difficultyColors: Record<string, string> = {
   hard: 'text-hard-mobile md:bg-hard md:text-foreground',
 };
 
+const categoryColors: Record<string, string> = {
+  breakfast: 'bg-tag-breakfast',
+  lunch: 'bg-tag-lunch',
+  dinner: 'bg-tag-dinner',
+  dessert: 'bg-tag-dessert',
+  drink: 'bg-tag-drink',
+  italian: 'bg-tag-italian',
+  snack: 'bg-tag-snack',
+};
+
 export default function RecipeCard({
   recipe,
 }: {
@@ -16,6 +26,9 @@ export default function RecipeCard({
   const totalTime = recipe.prepTime + recipe.cookTime;
   const difficultyClass =
     difficultyColors[recipe.difficulty?.toLowerCase() ?? ''];
+
+  const categoryClass =
+    categoryColors[recipe.category?.toLowerCase() ?? ''] ?? 'bg-tag-default';
 
   return (
     <article className="group border-border bg-surface md:bg-surface-dark relative h-full overflow-hidden rounded-xl border md:border-0">
@@ -36,9 +49,6 @@ export default function RecipeCard({
         </div>
 
         <div className="flex-1 md:flex md:flex-col md:p-4">
-          <p className="text-muted hidden text-xs font-medium tracking-wide uppercase md:block">
-            {recipe.category}
-          </p>
           <h2 className="text-heading mt-1 text-lg leading-tight font-medium">
             {recipe.title}
           </h2>
@@ -109,6 +119,11 @@ export default function RecipeCard({
           <path d="m9 18 6-6-6-6" />
         </svg>
       </Link>
+      <span
+        className={`text-foreground-dark absolute top-3 left-3 hidden rounded-full px-3 py-0.5 text-xs font-medium lowercase md:block ${categoryClass}`}
+      >
+        {recipe.category}
+      </span>
       <div className="absolute top-3 right-3 hidden md:block">
         <FavoriteButton />
       </div>
