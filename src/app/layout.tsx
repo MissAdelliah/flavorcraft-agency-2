@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://flavorcraft-agency-2.vercel.app'),
@@ -19,9 +20,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        {/* Header goes here */}
-        <main className="flex-1">{children}</main>
-        {/* Footer goes here */}
+        <AuthProvider>
+          {/* Header goes here */}
+          <main className="flex-1">{children}</main>
+          {/* Footer goes here */}
+        </AuthProvider>
       </body>
     </html>
   );
