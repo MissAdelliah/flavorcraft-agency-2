@@ -1,8 +1,8 @@
 import type { ApiResponseRecipes } from '@/types/recipe';
-import { BASE_URL } from './config';
+import { RECIPES_URL } from './config';
 
 export default async function getAllRecipes() {
-  const response = await fetch(`${BASE_URL}/recipes`, {
+  const response = await fetch(`${RECIPES_URL}`, {
     next: { revalidate: 3600 },
   });
 
