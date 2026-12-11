@@ -326,41 +326,61 @@ Sitemap: https://acme.com/sitemap.xml
 
 ### 9.1 Plausible Analytics
 
-Install tracking script in <head> of src/app/layout.tsx
+Install tracking script in <head> of src/app/layout.tsx. Use dangerouslySetInnerHTML for JSX.
 
-```tsx
+```html
 <!-- Privacy-friendly analytics by Plausible -->
-<script async src="https://plausible.io/js/pa-FnbrHYodvGC49iSD6pzPE.js"></script>
+<script
+  async
+  src="https://plausible.io/js/pa-FnbrHYodvGC49iSD6pzPE.js"
+></script>
 <script>
-  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  plausible.init()
+  ((window.plausible =
+    window.plausible ||
+    function () {
+      (plausible.q = plausible.q || []).push(arguments);
+    }),
+    (plausible.init =
+      plausible.init ||
+      function (i) {
+        plausible.o = i || {};
+      }));
+  plausible.init();
 </script>
 ```
 
 ### 9.2 Microsoft Clarity
 
-Install tracking script in <head> of src/app/layout.tsx
+Install tracking script in <head> ONLY IF consent is given. Should be handled in CookieBanner component - not in the layout.tsx.
 
-```tsx
+```html
 <!-- Microsoft Clarity tracking script -->
 <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zm6nkdn4d3");
+  (function (c, l, a, r, i, t, y) {
+    c[a] =
+      c[a] ||
+      function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', 'zm6nkdn4d3');
 </script>
 ```
 
 ### 9.3 Google Search Console
 
-Add verification tag to <head> of src/app/layout.tsx
+Add this verification tag in Metadata of the root layout.tsx.
 
 ```tsx
-<meta
-  name="google-site-verification"
-  content="3JoNumJEHqmlVRO_reo18ByNPZtKqAzbH7wLUs_-pB4"
-/>
+export const metadata: Metadata = {
+  verification: {
+    google: '3JoNumJEHqmlVRO_reo18ByNPZtKqAzbH7wLUs_-pB4',
+  },
+};
 ```
 
 ### 9.4 Google Lighthouse
