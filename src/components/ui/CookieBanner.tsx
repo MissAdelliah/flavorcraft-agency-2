@@ -45,8 +45,9 @@ export default function CookieBanner() {
   return (
     <div className="flex flex-col items-center justify-center gap-2 bg-gray-800 p-4 text-white md:flex-row">
       <p>
-        We are using cookies to improve your experience. Do you consent to using
-        Microsoft Clarity to collect such analytics cookies?
+        We are using cookies to improve your experience. Do you consent to us
+        using Microsoft Clarity to collect analytics cookies, such as heat
+        mapping and session recordings?
       </p>
       <div className="flex flex-row gap-2">
         <button
