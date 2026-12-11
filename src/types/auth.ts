@@ -31,3 +31,5 @@ export interface LoginResponse {
   };
   meta: Record<string, never>;
 }
+
+export type User = Omit<LoginResponse['data'], 'accessToken'>;
