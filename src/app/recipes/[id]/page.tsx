@@ -1,6 +1,48 @@
 import getSingleRecipe from '@/services/api/getSingleRecipe';
 import FavoriteButton from '@/components/favorites/FavoriteButton';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const recipe = await getSingleRecipe(id);
+
+  if (!recipe) {
+    return {
+      title: 'Recipe Not Found',
+      description: 'The requested recipe could not be found.',
+    };
+  }
+
+  return {
+    title: `${recipe.title} | FlavorCraft Labs`,
+    description: recipe.description,
+    alternates: {
+      canonical: `/recipes/${id}`,
+    },
+    openGraph: {
+      title: recipe.title,
+      description: recipe.description,
+      url: `/recipes/${id}`,
+      siteName: 'FlavorCraft Labs',
+      type: 'article',
+      images: recipe.image?.url
+        ? [
+            {
+              url: recipe.image.url,
+              alt: recipe.image.alt || recipe.title,
+              width: 1200,
+              height: 630,
+            },
+          ]
+        : [],
+    },
+  };
+}
 
 interface RecipePageProps {
   params: Promise<{ id: string }>;

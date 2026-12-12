@@ -125,3 +125,9 @@ There are two ways to add your AI usage:
 - **Used for:** Add styling to match layout from the design. Generate SVG for icons. Add conditional colors on difficulty data.
 - **Changes made:** Styling added to the RecipeCard component
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/42
+### 11-12-2026 | Tomine | Claude.ai
+
+- **Task:** Implement cookie banner to handle cookie consent according to privacy regulations.
+- **Used for:** Understanding how to block loading of Clarity until consent is given.
+- **Changes made:** Moved clarity script that was originally in the root layout.tsx to the CookieBanner component. Incorporated js code for communicating consent to Clarity into the script to avoid repetition in code.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
