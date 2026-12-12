@@ -188,17 +188,7 @@ The live application was tested after recipe discovery functionality had been im
 
 ### 9.4 Recipe Data and API Observations
 
-Some recipes currently returned and displayed by the application appear to contain test or placeholder content rather than complete recipes.
-
-Examples include:
-
-- Generic titles such as "Test" and "test".
-- Placeholder descriptions, ingredients and instructions.
-- Missing recipe images.
-
-These observations may be related to the recipe data returned by the API or the test entries currently available. The underlying cause has not yet been confirmed.
-
-**Important:** These findings should be treated as data-quality observations until the API responses and frontend handling have been investigated. They should not automatically be classified as frontend implementation defects.
+Known external API limitation: The Noroff Recipe Book API is shared between students, meaning that test entries and placeholder recipes may appear in the application. This is expected behaviour and is not considered a frontend defect, provided the application correctly displays the data returned by the API.
 
 ### 9.5 Functional Test Summary
 
