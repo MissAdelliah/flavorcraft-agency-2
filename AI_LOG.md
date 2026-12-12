@@ -118,3 +118,10 @@ There are two ways to add your AI usage:
 - **Used for:** Identifying possible technical limitations regarding the SEO and analytics plan.
 - **Changes made:** Added relevant suggested technical limitations to SEO_AND_ANALYTICS.md.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/8 and https://github.com/MissAdelliah/flavorcraft-agency-2/issues/25
+
+### 11-12-2026 | Tomine | Claude.ai
+
+- **Task:** Implement cookie banner to handle cookie consent according to privacy regulations.
+- **Used for:** Understanding how to block loading of Clarity until consent is given.
+- **Changes made:** Moved clarity script that was originally in the root layout.tsx to the CookieBanner component. Incorporated js code for communicating consent to Clarity into the script to avoid repetition in code.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
