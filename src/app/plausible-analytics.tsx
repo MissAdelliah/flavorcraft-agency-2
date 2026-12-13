@@ -11,7 +11,7 @@ export default function PlausibleAnalytics() {
     initialized = true;
 
     init({
-      domain: 'flavorcraft-agency-2.vercel.app/',
+      domain: 'flavorcraft-agency-2.vercel.app',
     });
   }, []);
 
