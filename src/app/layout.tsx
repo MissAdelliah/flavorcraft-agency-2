@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import PlausibleAnalytics from './plausible-analytics';
 import CookieBanner from '@/components/ui/CookieBanner';
 
 export const metadata: Metadata = {
@@ -22,22 +23,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <head>
-        {/* Privacy-friendly analytics by Plausible */}
-        <script
-          async
-          src="https://plausible.io/js/pa-FnbrHYodvGC49iSD6pzPE.js"
-        ></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    `,
-          }}
-        ></script>
-      </head>
       <body className="flex min-h-full flex-col">
+        <PlausibleAnalytics />
         {/* Header goes here */}
         <main className="flex-1">{children}</main>
         {/* Footer goes here */}
