@@ -1,1 +1,43 @@
 @import 'tailwindcss';
+
+@theme {
+  /*Background colors*/
+  --color-background: #100f0e;
+  --color-surface: #1c1917; /*mobile card*/
+  --color-surface-dark: #171717; /*desktop card*/
+
+  /*Borders*/
+  --color-border: #39312b; /*Border on recipe cards mobile*/
+
+  /*Text-color*/
+  --color-heading: #fff5eb;
+  --color-foreground: #ffffff; /*on dark background*/
+  --color-foreground-dark: #000000; /*on light background*/
+  --color-muted: #e2e2e2; /*recipe-card-descriptions*/
+
+  /*Difficulty-color-desktop*/
+  --color-easy: #008236;
+  --color-medium: #a65f00;
+  --color-hard: #c10007;
+
+  /*Difficulty-color-mobile*/
+  --color-easy-mobile: #a9d7a3;
+  --color-medium-mobile: #ffca89;
+  --color-hard-mobile: #ffa8a8;
+
+  /*Category tags*/
+  --color-tag-breakfast: #fef3c7;
+  --color-tag-lunch: #dbeafe;
+  --color-tag-dinner: #f3e8ff;
+  --color-tag-dessert: #fce7f3;
+  --color-tag-drink: #cffafe;
+  --color-tag-italian: #dcfce7;
+  --color-tag-snack: #ffedd5;
+  --color-tag-default: #f5f5f4;
+
+  /*Font*/
+  --font-sans: var(--font-inter);
+
+  /*Buttons*/
+  --color-primary: #ff5a1f;
+}
