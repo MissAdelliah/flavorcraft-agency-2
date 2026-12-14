@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { AuthProvider } from '@/context/AuthContext';
 import { Inter } from 'next/font/google';
 
 const inter = Inter({
@@ -29,10 +30,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        {/* Header goes here */}
-        <main className="flex-1">{children}</main>
-        {/* Footer goes here */}
-        <CookieBanner />
+        <AuthProvider>
+          {/* Header goes here */}
+          <main className="flex-1">{children}</main>
+          {/* Footer goes here */}
+          <CookieBanner />
+        </AuthProvider>
       </body>
     </html>
   );

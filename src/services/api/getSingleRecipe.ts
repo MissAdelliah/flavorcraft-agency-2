@@ -1,8 +1,8 @@
 import type { ApiResponseSingleRecipe } from '@/types/recipe';
-import { BASE_URL } from './config';
+import { RECIPES_URL } from './config';
 
 export default async function getSingleRecipe(id: string) {
-  const response = await fetch(`${BASE_URL}/recipes/${id}`);
+  const response = await fetch(`${RECIPES_URL}/${id}`);
 
   if (response.status === 400 || response.status === 404) return null;
 
