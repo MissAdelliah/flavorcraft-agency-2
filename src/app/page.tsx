@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import HeroSection from '@/components/home/HeroSection';
 
 export const metadata: Metadata = {
   alternates: {
@@ -18,16 +19,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div>
-      <section>
-        <h1 className="font-bold">The art of cooking</h1>
-        <p>Find your next favorite dish.</p>
-        <Link
-          href="/recipes"
-          className="rounded bg-orange-500 px-2 py-1 text-white hover:bg-orange-600"
-        >
-          Explore Recipes
-        </Link>
-      </section>
+      <HeroSection />
 
       <section className="mt-3">
         <h2 className="font-bold">Story of FlavorCraft</h2>
