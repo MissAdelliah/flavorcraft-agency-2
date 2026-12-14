@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { Inter } from 'next/font/google';
+import Header from '@/components/ui/Header';
+import Footer from '@/components/ui/Footer';
+import CookieBanner from '@/components/ui/CookieBanner';
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
 });
-import CookieBanner from '@/components/ui/CookieBanner';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://flavorcraft-agency-2.vercel.app'),
@@ -31,9 +33,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <AuthProvider>
-          {/* Header goes here */}
+          <Header />
           <main className="flex-1">{children}</main>
-          {/* Footer goes here */}
+          <Footer />
           <CookieBanner />
         </AuthProvider>
       </body>
