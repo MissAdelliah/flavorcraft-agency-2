@@ -2,11 +2,23 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
+
+type NavLink = { href: string; label: string };
+
+// Add authentication links when their pages exist.
+const guestLinks: NavLink[] = [];
+const authenticatedLinks: NavLink[] = [];
 
 export default function Header() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
-  const isAllRecipes = pathname === '/recipes';
+  const { user, isLoading } = useAuth();
+  const links: NavLink[] = [
+    { href: '/', label: 'Home' },
+    { href: '/recipes', label: 'All Recipes' },
+    { href: '/favorites', label: 'Favorites' },
+    ...(!isLoading ? (user ? authenticatedLinks : guestLinks) : []),
+  ];
 
   return (
     <header>
@@ -17,36 +29,23 @@ export default function Header() {
 
         <nav aria-label="Main navigation">
           <ul className="flex flex-wrap gap-4">
-            <li>
-              <Link
-                href="/"
-                aria-current={isHome ? 'page' : undefined}
-                className="relative"
-              >
-                Home
-                {isHome && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current"
-                  />
-                )}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/recipes"
-                aria-current={isAllRecipes ? 'page' : undefined}
-                className="relative"
-              >
-                All Recipes
-                {isAllRecipes && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current"
-                  />
-                )}
-              </Link>
-            </li>
+            {links.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={pathname === href ? 'page' : undefined}
+                  className="relative"
+                >
+                  {label}
+                  {pathname === href && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current"
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
