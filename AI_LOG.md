@@ -139,3 +139,17 @@ There are two ways to add your AI usage:
 - **Used for:** Managing task list to suggest next steps after completion of tasks. Build AuthContext for efficiency. Not enough time to spend researching and understanding in depth. Create temporary test page for testing functionality. Add correct documentation to the README file
 - **Changes made:** AuthContext.tsx built, README documentation added
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/45
+
+### 11-12-2026 | Nicklas | ChatGPT
+
+- **Task:** #40 - Global Header and Footer
+- **Used for:** Guidance on component structure, responsive navigation, accessibility and coordination with existing project dependencies.
+- **Changes made:** Implemented reusable Header and Footer components with semantic navigation, active link indicators and keyboard accessibility.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/40
+
+### 14-12-2026 | Nicklas | GitHub Copilot & ChatGPT
+
+- **Task:** #40 - Global Header and Footer
+- **Used for:** Assistance with authentication integration, responsive styling, reusable logo implementation, accessibility improvements and code review.
+- **Changes made:** Integrated Header and Footer into the root layout, prepared navigation for authentication states, applied global design tokens, created a reusable Logo component and improved mobile touch targets.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/40
