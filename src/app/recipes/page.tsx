@@ -43,6 +43,7 @@ export default async function Home() {
       ingredients,
       tags,
       image,
+      owner,
     }) => ({
       id,
       title,
@@ -55,11 +56,12 @@ export default async function Home() {
       ingredients: ingredients.map(({ name }) => ({ name })),
       tags,
       image: image ? { url: image.url, alt: image.alt } : null,
+      owner: owner ? { name: owner.name } : null,
     }),
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-8">
+    <div className="mx-auto max-w-7xl px-6 py-8">
       <h1>FlavorCraft Labs</h1>
       <RecipeBrowser recipes={recipeBrowserRecipes} />
     </div>

@@ -39,6 +39,7 @@ Name - Role - GitHub
 - Responsive and accessible design
 - Dynamic metadata, Open Graph and Recipe JSON-LD
 - Analytics and heatmapping
+- Registration and login with the Noroff API
 
 ## Tech Stack
 
@@ -82,12 +83,14 @@ Name - Role - GitHub
 
 ### Routing and state management
 
-- Routing: Next.js App router (`/`, `/recipe/[id]`, `/favorites`)
+- Routing: Next.js App router (`/`, `/recipes/[id]`, `/favorites`)
 - State: React context for favorites, saved in localStorage
+- Authentication: React context (`AuthContext`), see the Authentication section
 
 ### API integration
 
 - Native `fetch` in server components
+- Login and register calls run in the browser (cloent components)
 - All calls in `src/services/api`
 
 ## Project Folder Structure
@@ -114,6 +117,8 @@ flavorcraft-agency-2/
 │   │   ├── recipes/
 │   │   ├── search/
 │   │   └── ui/                Header, Footer
+│   │
+│   ├── context/           AuthContext (login state)
 │   │
 │   ├── hooks/             useFavorites (localStorage)
 │   │
@@ -158,6 +163,48 @@ flavorcraft-agency-2/
 - Components grouped by feature in `src/components`
 - SEO helpers in `src/utils/seo`, analytics in `src/services/analytics`
 
+## Authentication
+
+Authentication uses the Noroff API (`/auth/register` and `/auth/login`).
+
+### Using the auth state
+
+`AuthProvider` wraps the app in `src/app/layout.tsx`. Components that use it must be client components (`'use client'`).
+
+```tsx
+'use client';
+
+import { useAuth } from '@/context/AuthContext';
+
+const { user, isLoading, error, login, register, logout } = useAuth();
+```
+
+| Value                                 | Description                                                                                                     |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `user`                                | `null` when logged out, otherwise `name`, `email`, `avatar` and `banner`                                        |
+| `isLoading`                           | `true` while the saved session is checked on page load. Wait for `false` before showing logged-in/logged-out UI |
+| `error`                               | The latest API error message from `login()` or `register()`, or `null`                                          |
+| `login({ email, password })`          | Returns `true` on success, `false` on failure (see `error`)                                                     |
+| `register({ name, email, password })` | Returns `true` on success, `false` on failure (see `error`)                                                     |
+| `logout()`                            | Clears the session                                                                                              |
+
+### Session handling
+
+- On login, the access token and profile are stored in `localStorage` (`accessToken` and `profile`).
+- On page load, the session is restored. A missing, broken or expired token clears the session.
+- Logout removes only `accessToken` and `profile`. Other stored data, such as Favorites and cookie consent, is not affected, so those features must not use these two keys.
+- The token and passwords are never logged and are not kept in React state.
+
+### Validation rules (Noroff API)
+
+- Name: only letters, numbers and `_`
+- Email: must end with `@stud.noroff.no`
+- Password: at least 8 characters
+
+### SSR and SEO
+
+Only `AuthProvider` runs on the client. `metadata` and the recipe pages are still rendered on the server. Do not use `useAuth()` in server components or `generateMetadata`.
+
 ## Getting Started
 
 Prerequisites
@@ -178,9 +225,22 @@ Clone the repository and navigate into the project directory:
 
 Once the application has been initialized:
 `npm install`
+Create `.env.local` (see Environment Varibales below)
 `npm run dev`
 
 Open the local development URL shown in the terminal (usually http://localhost:3000)
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in the values:
+
+`cp .env.example .env.local` (on Windows, copy the file manually)
+
+| Variable         | Description                                                                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NOROFF_API_KEY` | Your Noroff API key. Server-side only (no `NEXT_PUBLIC_` prefix). Not needed for register, login or fetching recipes. Reserved for authenticated API requests. |
+
+`.env.local` is ignored by git. Never commit real keys. The deployed site needs the same variable set in Vercel, followed by a redeploy.
 
 ## Available Scripts
 

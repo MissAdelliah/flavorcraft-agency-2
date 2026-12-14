@@ -59,6 +59,7 @@ export type RecipeBrowserRecipe = Pick<
 > & {
   ingredients: Pick<Ingredient, 'name'>[];
   image: Pick<Media, 'url' | 'alt'> | null;
+  owner: Pick<Owner, 'name'> | null;
 };
 
 export interface Meta {

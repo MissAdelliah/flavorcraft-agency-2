@@ -20,6 +20,8 @@ Testing will focus on:
 - Testing search, filtering and recipe navigation.
 - Verifying that saved recipes persist using localStorage.
 - Identifying visual and functional issues across different screen sizes.
+- Checking that the implemented interface matches the approved Figma designs.
+- Verifying consistency between logged-in and logged-out states.
 - Checking loading states, empty results and error handling.
 - Ensuring the application meets the agreed accessibility and usability requirements.
 
@@ -37,9 +39,31 @@ Testing will focus on:
 | Favorites | Recipes can be saved and removed |
 | LocalStorage | Favorites remain saved after refreshing |
 | Navigation | Links and navigation elements work correctly |
+| Authentication UI | Login and sign-up interfaces display correctly |
+| Profile UI | Correct profile options are displayed for each user state |
 | Responsive design | Layout works across desktop, tablet and mobile |
+| Design consistency | Implemented UI follows the approved Figma designs and style guide |
 | API integration | Loading, empty and error states are handled correctly |
 | Accessibility | Keyboard navigation, labels and readability |
+
+### Design coverage
+
+The Figma designs will be used as the visual reference during testing.
+
+The following screens and components will be included where implemented:
+
+- Desktop homepage, including logged-in and logged-out states.
+- Mobile homepage.
+- Desktop navigation and footer.
+- Mobile navigation menu, including logged-in and logged-out states.
+- Search overlay on mobile.
+- Recipe cards and featured meals.
+- Profile page, including logged-in and logged-out states.
+- Favorites page and its empty state.
+- Login and sign-up screens.
+- Shared UI components, including buttons, input fields, icons and navigation elements.
+
+Testing will also consider the client persona's main usage scenarios: discovering recipes on a mobile device and following recipes on a tablet or iPad while cooking.
 
 ### Out of scope
 
@@ -56,12 +80,13 @@ Manual testing will be performed throughout the development process rather than 
 The QA process will follow these steps:
 
 1. Review the implemented feature and its acceptance criteria.
-2. Test the feature using the relevant test cases.
-3. Record the results as Pass, Fail or Blocked.
-4. Report any discovered bugs through GitHub Issues.
-5. Notify the responsible developer.
-6. Retest the feature after a fix has been implemented.
-7. Provide QA approval when the feature meets its requirements.
+2. Compare the implemented interface with the approved Figma designs where relevant.
+3. Test the feature using the relevant test cases.
+4. Record the results as Pass, Fail or Blocked.
+5. Report any discovered bugs through GitHub Issues.
+6. Notify the responsible developer.
+7. Retest the feature after a fix has been implemented.
+8. Provide QA approval when the feature meets its requirements.
 
 ## 4. Test Environment
 
@@ -72,10 +97,12 @@ Testing will be performed using:
 | Google Chrome | Primary browser testing |
 | Chrome DevTools | Responsive and device emulation |
 | Desktop | Desktop layout testing |
-| Tablet | Tablet layout testing |
-| Mobile | Mobile layout testing |
+| Tablet / iPad | Tablet layout and cooking-use testing |
+| Mobile | Mobile layout and touch interaction testing |
 | Google Lighthouse | Performance, accessibility and SEO audits |
+| Figma | Visual comparison against approved designs |
 
+### Browser coverage
 
 | Browser | Priority |
 |---|---|
@@ -83,8 +110,17 @@ Testing will be performed using:
 | Safari | Secondary (to be confirmed) |
 | Mozilla Firefox | Secondary (to be confirmed) |
 
-
 Additional browsers may be tested where possible.
+
+### Viewport coverage
+
+| Device Category | Viewport Width |
+|---|---|
+| Mobile | 375px |
+| Tablet | 768px |
+| Desktop | 1440px |
+
+These are proposed test viewport sizes and may be adjusted based on the team's agreed device coverage.
 
 ## 5. Manual Test Cases
 
@@ -148,8 +184,30 @@ Test results should be recorded as:
 | QA-027 | Test tablet layout | Components adjust appropriately to the screen size | Not Run |
 | QA-028 | Test mobile layout | Content is readable and usable on mobile | Not Run |
 | QA-029 | Test interactive elements on mobile | Buttons and controls are usable with touch input | Not Run |
+| QA-040 | Test the layout at the agreed viewport sizes | Layout adapts correctly at mobile, tablet and desktop widths | Not Run |
+| QA-041 | Test mobile menu interaction | Menu opens, closes and provides access to the available navigation links | Not Run |
+| QA-042 | Test navigation in logged-in and logged-out states | Correct navigation options are displayed for each user state | Not Run |
 
-### 5.6 Accessibility and Usability
+### 5.6 Design and UI Consistency
+
+The approved Figma designs and style guide will be used as visual references. Tests should be performed as the corresponding screens are implemented.
+
+| ID | Test | Expected Result | Status |
+|---|---|---|---|
+| QA-043 | Compare desktop homepage with Figma | Main layout, imagery, content sections and spacing follow the approved design | Not Run |
+| QA-044 | Compare mobile homepage with Figma | Mobile layout and content hierarchy follow the approved design | Not Run |
+| QA-045 | Check desktop navigation | Logo, navigation links, search and profile/login options are displayed consistently with the design | Not Run |
+| QA-046 | Check mobile navigation menu | Menu items, icons, spacing and logged-in/logged-out states match the design | Not Run |
+| QA-047 | Check mobile search overlay | Search field and close control are displayed and usable | Not Run |
+| QA-048 | Check recipe cards and featured meals | Images, titles, metadata, icons and visual hierarchy are consistent with the design | Not Run |
+| QA-049 | Check profile page | Profile heading, introductory text and available actions follow the relevant design | Not Run |
+| QA-050 | Check favorites empty state | Empty-state message, supporting text and browse action are displayed as designed | Not Run |
+| QA-051 | Check login and sign-up screens | Form layout, input fields, buttons and available sign-in options follow the designs | Not Run |
+| QA-052 | Check footer | Footer layout, links and content display correctly across supported screen sizes | Not Run |
+| QA-053 | Check shared UI components | Buttons, icons, input fields, colours, typography and spacing are consistent with the style guide | Not Run |
+| QA-054 | Check visual consistency across pages | Shared components maintain a consistent appearance throughout the application | Not Run |
+
+### 5.7 Accessibility and Usability
 
 | ID | Test | Expected Result | Status |
 |---|---|---|---|
@@ -158,8 +216,10 @@ Test results should be recorded as:
 | QA-032 | Check image alternative text | Meaningful images have appropriate alt text | Not Run |
 | QA-033 | Check text contrast | Text is sufficiently distinguishable from its background | Not Run |
 | QA-034 | Check focus indicators | Keyboard focus is visibly identifiable | Not Run |
+| QA-055 | Check touch target usability | Interactive controls are comfortable to use on mobile and tablet | Not Run |
+| QA-056 | Check text readability on smaller screens | Text remains readable without unnecessary zooming or horizontal scrolling | Not Run |
 
-### 5.7 Final Quality Checks
+### 5.8 Final Quality Checks
 
 | ID | Test | Expected Result | Status |
 |---|---|---|---|
@@ -168,8 +228,6 @@ Test results should be recorded as:
 | QA-037 | Check recipe page metadata | Dynamic titles and descriptions are correct | Not Run |
 | QA-038 | Check Recipe JSON-LD | Structured recipe data is present and valid | Not Run |
 | QA-039 | Check Open Graph metadata | Appropriate social sharing metadata is present | Not Run |
-
----
 
 ## 6. Bug Reporting Procedure
 
@@ -183,7 +241,7 @@ Each bug report should include:
 - **Expected result:** What should happen.
 - **Actual result:** What happened instead.
 - **Severity:** Critical, High, Medium or Low.
-- **Screenshots:** Include where relevant.
+- **Screenshots:** Include where relevant. For visual issues, include a screenshot of the implementation and, where useful, the corresponding Figma reference.
 
 | Severity | Description |
 |---|---|
@@ -202,6 +260,7 @@ A feature can receive QA approval when:
 - No unresolved critical or high-severity bugs remain.
 - Expected functionality works correctly.
 - Responsive behaviour has been checked.
+- The implemented UI has been compared with the approved designs where applicable.
 - Relevant loading, empty and error states have been tested.
 - Any discovered issues have been documented.
 
