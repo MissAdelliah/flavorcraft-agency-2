@@ -21,20 +21,23 @@ export default function Header() {
   ];
 
   return (
-    <header>
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 md:flex-row md:items-center md:justify-between">
-        <Link href="/" className="text-xl font-semibold">
+    <header className="bg-background text-foreground">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <Link
+          href="/"
+          className="self-start text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:justify-self-start"
+        >
           FlavorCraft
         </Link>
 
         <nav aria-label="Main navigation">
-          <ul className="flex flex-wrap gap-4">
+          <ul className="flex flex-wrap gap-x-6 gap-y-4">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
                   aria-current={pathname === href ? 'page' : undefined}
-                  className="relative"
+                  className={`relative hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground ${pathname === href ? 'text-primary' : ''}`}
                 >
                   {label}
                   {pathname === href && (
