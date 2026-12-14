@@ -1,6 +1,7 @@
 import type { RecipeBrowserRecipe } from '@/types/recipe';
 import FavoriteButton from '../favorites/FavoriteButton';
 import Link from 'next/link';
+import { track } from '@plausible-analytics/tracker';
 
 const difficultyColors: Record<string, string> = {
   easy: 'text-easy-mobile md:bg-easy md:text-foreground',
@@ -35,6 +36,13 @@ export default function RecipeCard({
       <Link
         href={`/recipes/${recipe.id}`}
         className="focus-visible:outline-heading flex items-center gap-5 p-3 focus-visible:outline-2 focus-visible:-outline-offset-2 md:h-full md:flex-col md:items-stretch md:gap-0 md:p-0"
+        onClick={() => {
+          track('Recipe Viewed', {
+            props: {
+              recipe: recipe.title,
+            },
+          });
+        }}
       >
         <div className="shrink-0">
           {recipe.image?.url ? (
