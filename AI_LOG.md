@@ -125,6 +125,7 @@ There are two ways to add your AI usage:
 - **Used for:** Add styling to match layout from the design. Generate SVG for icons. Add conditional colors on difficulty data.
 - **Changes made:** Styling added to the RecipeCard component
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/42
+
 ### 11-12-2026 | Tomine | Claude.ai
 
 - **Task:** Implement cookie banner to handle cookie consent according to privacy regulations.
