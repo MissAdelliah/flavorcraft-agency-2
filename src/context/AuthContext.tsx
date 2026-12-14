@@ -7,12 +7,18 @@ import {
   useState,
   ReactNode,
 } from 'react';
-import type { User } from '@/types/auth';
+import type { User, Login, Register } from '@/types/auth';
+import { loginUser } from '@/services/api/login';
+import { registerUser } from '@/services/api/register';
 import { logoutUser } from '@/services/api/logout';
 
 // Describes what the box shares
 interface AuthContextType {
   user: User | null;
+  isLoading: boolean;
+  error: string | null;
+  login: (credentials: Login) => Promise<boolean>;
+  register: (userData: Register) => Promise<boolean>;
   setUser: (user: User | null) => void;
   logout: () => void;
 }
@@ -32,6 +38,8 @@ function isTokenExpired(token: string): boolean {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const savedProfile = localStorage.getItem('profile');
@@ -39,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (!savedProfile || !savedToken || isTokenExpired(savedToken)) {
       logoutUser();
+      setIsLoading(false);
       return;
     }
 
@@ -47,15 +56,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       logoutUser();
     }
+    setIsLoading(false);
   }, []);
+
+  async function login(credentials: Login): Promise<boolean> {
+    setError(null);
+    try {
+      const { accessToken, ...profile } = await loginUser(credentials);
+      setUser(profile);
+      return true;
+    } catch (err) {
+      setError((err as Error).message);
+      return false;
+    }
+  }
+
+  async function register(userData: Register): Promise<boolean> {
+    setError(null);
+    try {
+      await registerUser(userData);
+      return true;
+    } catch (err) {
+      setError((err as Error).message);
+      return false;
+    }
+  }
 
   function logout() {
     logoutUser();
     setUser(null);
+    setError(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, setUser, logout }}>
+    <AuthContext.Provider
+      value={{ user, setUser, logout, isLoading, error, login, register }}
+    >
       {children}
     </AuthContext.Provider>
   );
