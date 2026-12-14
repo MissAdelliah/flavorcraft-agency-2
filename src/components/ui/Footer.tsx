@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from './Logo';
 
 export default function Footer() {
   return (
@@ -6,12 +7,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 py-10">
         <div className="grid gap-8 md:grid-cols-2">
           <div className="space-y-3">
-            <Link
-              href="/"
-              className="inline-block text-2xl font-bold hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-            >
-              FlavorCraft
-            </Link>
+            <Logo className="group" />
             <p className="max-w-xs text-sm text-muted">
               Find your next favorite dish.
             </p>

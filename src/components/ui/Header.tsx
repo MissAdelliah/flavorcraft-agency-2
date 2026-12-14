@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import Logo from './Logo';
 
 type NavLink = { href: string; label: string };
 
@@ -23,12 +24,7 @@ export default function Header() {
   return (
     <header className="bg-background text-foreground">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
-        <Link
-          href="/"
-          className="self-start text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:justify-self-start"
-        >
-          FlavorCraft
-        </Link>
+        <Logo className="self-start md:justify-self-start" />
 
         <nav aria-label="Main navigation">
           <ul className="flex flex-wrap gap-x-6 gap-y-4">
