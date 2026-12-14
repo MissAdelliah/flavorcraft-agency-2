@@ -17,11 +17,11 @@ export default function Footer() {
             <h2 id="footer-links-heading" className="font-semibold">
               Quick Links
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
+            <ul className="mt-3 text-sm text-muted md:space-y-2">
               <li>
                 <Link
                   href="/"
-                  className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  className="inline-flex min-h-11 items-center hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:inline md:min-h-0"
                 >
                   Home
                 </Link>
@@ -29,7 +29,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/recipes"
-                  className="hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                  className="inline-flex min-h-11 items-center hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:inline md:min-h-0"
                 >
                   All Recipes
                 </Link>

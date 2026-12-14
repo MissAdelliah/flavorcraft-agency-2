@@ -23,23 +23,23 @@ export default function Header() {
 
   return (
     <header className="bg-background text-foreground">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+      <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
         <Logo className="self-start md:justify-self-start" />
 
         <nav aria-label="Main navigation">
-          <ul className="flex flex-wrap gap-x-6 gap-y-4">
+          <ul className="flex flex-wrap gap-x-6 md:gap-y-4">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
                   aria-current={pathname === href ? 'page' : undefined}
-                  className={`relative hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground ${pathname === href ? 'text-primary' : ''}`}
+                  className={`relative inline-flex min-h-11 items-center hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:inline md:min-h-0 ${pathname === href ? 'text-primary' : ''}`}
                 >
                   {label}
                   {pathname === href && (
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current"
+                      className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current md:-bottom-2"
                     />
                   )}
                 </Link>
