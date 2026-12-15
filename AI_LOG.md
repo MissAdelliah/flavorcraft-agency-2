@@ -153,3 +153,10 @@ There are two ways to add your AI usage:
 - **Used for:** Assistance with authentication integration, responsive styling, reusable logo implementation, accessibility improvements and code review.
 - **Changes made:** Integrated Header and Footer into the root layout, prepared navigation for authentication states, applied global design tokens, created a reusable Logo component and improved mobile touch targets.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/40
+
+### 15-12-2026 | Tomine | Claude.ai
+
+- **Task:** Create a context to ensure local persistence for favorites across several pages.
+- **Used for:** To plan and draft the context for favorites, including localstorage management.
+- **Changes made:** Implemented a type for FavoritesContext, including "isReady" variable to manage useEffect interactions when saving/updating the list in storage, as well as relevant actions. Structured a loadFavorites function to initially load the favorites into it's state. Put down the first draft of the provider function.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/52
