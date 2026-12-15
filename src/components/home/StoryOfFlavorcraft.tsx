@@ -20,8 +20,8 @@ export default function StoryOfFlavorcraft() {
             At FlavorCraft, we believe cooking should be{' '}
             <span className="text-primary">enjoyable</span> and{' '}
             <span className="text-primary">accessible</span> to everyone.
-            Whether you're a passionate home cook or simply looking for
-            inspiration for tonight's dinner, we're here to make everyday
+            Whether you’re a passionate home cook or simply looking for
+            inspiration for tonight’s dinner, we’re here to make everyday
             cooking easier.
           </p>
           <p>
