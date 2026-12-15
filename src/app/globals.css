@@ -15,6 +15,7 @@
   --color-foreground: #ffffff; /*on dark background*/
   --color-foreground-dark: #000000; /*on light background*/
   --color-muted: #e2e2e2; /*recipe-card-descriptions*/
+  --color-about: #c4b6ac; /*Used in the about section*/
 
   /*Difficulty-color-desktop*/
   --color-easy: #008236;
