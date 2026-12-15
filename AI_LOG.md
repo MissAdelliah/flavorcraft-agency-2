@@ -153,3 +153,10 @@ There are two ways to add your AI usage:
 - **Used for:** Assistance with authentication integration, responsive styling, reusable logo implementation, accessibility improvements and code review.
 - **Changes made:** Integrated Header and Footer into the root layout, prepared navigation for authentication states, applied global design tokens, created a reusable Logo component and improved mobile touch targets.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/40
+
+### 15-12-2026 | Priscilla | Claude.ai
+
+- **Task:** Bugfix #45- Implement Authentication API & Session Management
+- **Used for:** Solving errors upon npm run lint
+- **Changes made:** Resolved lint errors in auth context and login
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/45

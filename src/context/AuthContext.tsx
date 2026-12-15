@@ -41,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  /* eslint-disable react-hooks/set-state-in-effect -- localStorage only exists in the browser, so the session must be restored after mount */
   useEffect(() => {
     const savedProfile = localStorage.getItem('profile');
     const savedToken = localStorage.getItem('accessToken');
@@ -58,11 +59,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setIsLoading(false);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   async function login(credentials: Login): Promise<boolean> {
     setError(null);
     try {
-      const { accessToken, ...profile } = await loginUser(credentials);
+      const profile = await loginUser(credentials);
       setUser(profile);
       return true;
     } catch (err) {
