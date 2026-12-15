@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/home/HeroSection';
+import ShareRecipe from '@/components/home/ShareRecipe';
 
 export const metadata: Metadata = {
   alternates: {
@@ -37,10 +38,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section className="mt-3">
-        <h2 className="font-bold">Want to post your own recipes?</h2>
-        <p>Coming soon.</p>
-      </section>
+      <ShareRecipe />
 
       <section className="mt-3">
         <h2 className="font-bold">What Our Clients Are Saying</h2>
