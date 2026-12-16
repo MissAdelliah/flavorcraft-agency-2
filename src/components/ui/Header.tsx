@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import Logo from './Logo';
 import MobileMenu, { type MobileMenuLink } from './MobileMenu';
@@ -17,6 +17,7 @@ export default function Header() {
   const pathname = usePathname();
   const { user, isLoading } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
   const links: NavLink[] = [
     {
       href: '/',
@@ -54,9 +55,12 @@ export default function Header() {
             pathname={pathname}
             isOpen={isMenuOpen}
             onToggle={() => setIsMenuOpen((open) => !open)}
-            onClose={() => setIsMenuOpen(false)}
+            onClose={closeMenu}
           />
-          <Logo className="col-start-2 row-start-1 justify-self-center md:col-start-1 md:justify-self-start" />
+          <Logo
+            className="col-start-2 row-start-1 justify-self-center md:col-start-1 md:justify-self-start"
+            onClick={closeMenu}
+          />
 
           <nav
             aria-label="Main navigation"

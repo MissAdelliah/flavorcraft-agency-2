@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 export type MobileMenuLink = {
   href: string;
@@ -78,6 +78,9 @@ export default function MobileMenu({
   onToggle,
   onClose,
 }: Props) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -88,6 +91,7 @@ export default function MobileMenu({
       if (desktop.matches) {
         unlock?.();
         unlock = undefined;
+        onClose();
       } else if (!unlock) {
         const { style } = document.body;
         const properties = [
@@ -123,15 +127,66 @@ export default function MobileMenu({
 
     updateScrollLock();
     desktop.addEventListener('change', updateScrollLock);
+
+    if (!desktop.matches) {
+      menuRef.current?.querySelector<HTMLAnchorElement>('a[href]')?.focus();
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        buttonRef.current?.focus({ preventScroll: true });
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const links =
+        menuRef.current?.querySelectorAll<HTMLAnchorElement>('a[href]');
+      const firstLink = links?.[0];
+      const lastLink = links?.[links.length - 1];
+      const button = buttonRef.current;
+
+      if (event.shiftKey && document.activeElement === button) {
+        event.preventDefault();
+        lastLink?.focus();
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === lastLink ||
+          (!firstLink && document.activeElement === button))
+      ) {
+        event.preventDefault();
+        button?.focus();
+      }
+    }
+
+    function handleFocusIn(event: FocusEvent) {
+      if (
+        event.target !== buttonRef.current &&
+        event.target instanceof Node &&
+        !menuRef.current?.contains(event.target)
+      ) {
+        const firstLink =
+          menuRef.current?.querySelector<HTMLAnchorElement>('a[href]');
+        (firstLink ?? buttonRef.current)?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('focusin', handleFocusIn);
     return () => {
       desktop.removeEventListener('change', updateScrollLock);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusin', handleFocusIn);
       unlock?.();
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   return (
     <div className="col-start-1 row-start-1 md:hidden">
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={isOpen}
         aria-controls="mobile-navigation-menu"
@@ -167,6 +222,7 @@ export default function MobileMenu({
       </button>
 
       <div
+        ref={menuRef}
         id="mobile-navigation-menu"
         hidden={!isOpen}
         className="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-background px-5 py-6 text-foreground"
