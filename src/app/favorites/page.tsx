@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: ['/logo.png'],
   },
+  robots: { index: false, follow: true },
 };
 
 export default async function MyFavorites() {
