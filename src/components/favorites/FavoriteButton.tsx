@@ -1,25 +1,35 @@
+'use client';
+
+import { useFavorites } from '@/context/FavoritesContext';
+
 type Props = {
-  active?: boolean;
-  onClick?: () => void;
+  recipeId: string | number;
+  recipeTitle: string;
   className?: string;
 };
 
 export default function FavoriteButton({
-  active = false,
-  onClick,
+  recipeId,
+  recipeTitle,
   className = '',
 }: Props) {
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const saved = isFavorite(recipeId);
   return (
     <button
       type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      aria-label="Favorite recipe"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavorite(recipeId);
+      }}
+      aria-pressed={saved}
+      aria-label={`Save ${recipeTitle} to favorites`}
       className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-gray-600 shadow-md ${className}`}
     >
       <svg
         viewBox="0 0 20 20"
-        className={`h-5 w-5 ${active ? 'fill-current' : 'fill-none'}`}
+        className={`h-5 w-5 ${saved ? 'fill-current' : 'fill-none'}`}
         stroke="currentColor"
         strokeWidth="1.66667"
         strokeLinecap="round"
