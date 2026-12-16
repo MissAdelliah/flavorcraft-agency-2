@@ -125,7 +125,7 @@ export default function RecipeCard({
         {recipe.category}
       </span>
       <div className="absolute top-3 right-3 hidden md:block">
-        <FavoriteButton />
+        <FavoriteButton recipeId={recipe.id} recipeTitle={recipe.title} />
       </div>
     </article>
   );

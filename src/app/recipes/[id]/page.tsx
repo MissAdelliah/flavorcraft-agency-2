@@ -63,7 +63,11 @@ export default async function SingleRecipePage({ params }: RecipePageProps) {
         ) : (
           <div className="h-48 w-full bg-gray-100"></div>
         )}
-        <FavoriteButton className="absolute top-3 right-3" />
+        <FavoriteButton
+          className="absolute top-3 right-3"
+          recipeId={recipe.id}
+          recipeTitle={recipe.title}
+        />
       </div>
       <div>
         <h2 className="text-2xl font-bold">{recipe.title}</h2>
