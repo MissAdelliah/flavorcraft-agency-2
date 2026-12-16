@@ -133,6 +133,12 @@ There are two ways to add your AI usage:
 - **Changes made:** Moved clarity script that was originally in the root layout.tsx to the CookieBanner component. Incorporated js code for communicating consent to Clarity into the script to avoid repetition in code.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
 
+### 14-12-2026 | Tomine | ChatGPT
+
+- **Task:** Implement custom events with Plausible.
+- **Used for:** Understanding how to implement meaningful custom event for conveyed recipe search in RecipeBrowser without generating too much unnecessary data, when there is no onSumbit event, only onChange events.
+- **Changes made:** Added logic to the search inputs onChange function that fires the custom event "Recipe Search Started", to avoid event firing for ever keystroke.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
 ### 11/14-12-2026 | Priscilla | Claude.ai
 
 - **Task:** #45 - Implement Authentication API & Session Management

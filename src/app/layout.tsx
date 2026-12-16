@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import PlausibleAnalytics from './plausible-analytics';
+import CookieBanner from '@/components/ui/CookieBanner';
 import { AuthProvider } from '@/context/AuthContext';
 import { FavoritesProvider } from '@/context/FavoritesContext';
 import { Inter } from 'next/font/google';
