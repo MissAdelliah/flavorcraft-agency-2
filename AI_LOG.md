@@ -160,3 +160,10 @@ There are two ways to add your AI usage:
 - **Used for:** To plan and draft the context for favorites, including localstorage management.
 - **Changes made:** Implemented a type for FavoritesContext, including "isReady" variable to manage useEffect interactions when saving/updating the list in storage, as well as relevant actions. Structured a loadFavorites function to initially load the favorites into it's state. Put down the first draft of the provider function.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/52
+
+### 15-12-2026 | Priscilla | Claude.ai
+
+- **Task:** Bugfix #45- Implement Authentication API & Session Management
+- **Used for:** Solving errors upon npm run lint
+- **Changes made:** Resolved lint errors in auth context and login
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/45

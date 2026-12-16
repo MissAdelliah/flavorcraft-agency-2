@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/home/HeroSection';
+import StoryOfFlavorcraft from '@/components/home/StoryOfFlavorcraft';
 
 export const metadata: Metadata = {
   alternates: {
@@ -20,11 +21,7 @@ export default function HomePage() {
   return (
     <div>
       <HeroSection />
-
-      <section className="mt-3">
-        <h2 className="font-bold">Story of FlavorCraft</h2>
-        <p>About section coming soon.</p>
-      </section>
+      <StoryOfFlavorcraft />
 
       <section className="mt-3">
         <h2 className="font-bold">Our Featured Meals</h2>

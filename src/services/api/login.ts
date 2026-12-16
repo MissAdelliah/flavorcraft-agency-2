@@ -1,9 +1,7 @@
 import { LOGIN_URL } from './config';
-import { Login, LoginResponse } from '@/types/auth';
+import { Login, LoginResponse, User } from '@/types/auth';
 
-export async function loginUser(
-  credentials: Login,
-): Promise<LoginResponse['data']> {
+export async function loginUser(credentials: Login): Promise<User> {
   const response = await fetch(LOGIN_URL, {
     method: 'POST',
     headers: {
@@ -23,5 +21,5 @@ export async function loginUser(
   localStorage.setItem('accessToken', accessToken);
   localStorage.setItem('profile', JSON.stringify(profile));
 
-  return (responseData as LoginResponse).data;
+  return profile;
 }
