@@ -37,7 +37,7 @@ export interface Recipe {
   ingredients: Ingredient[];
   instructions: string[];
   tags: string[];
-  image: Media;
+  image: Media | null;
   owner: Owner;
   comments?: Comment[];
   _count: { favorites: number };
