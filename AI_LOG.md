@@ -139,6 +139,7 @@ There are two ways to add your AI usage:
 - **Used for:** Understanding how to implement meaningful custom event for conveyed recipe search in RecipeBrowser without generating too much unnecessary data, when there is no onSumbit event, only onChange events.
 - **Changes made:** Added logic to the search inputs onChange function that fires the custom event "Recipe Search Started", to avoid event firing for ever keystroke.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
+
 ### 11/14-12-2026 | Priscilla | Claude.ai
 
 - **Task:** #45 - Implement Authentication API & Session Management
@@ -180,3 +181,9 @@ There are two ways to add your AI usage:
 - **Used for:** Assistance with component structure, focus management, scroll locking, responsive styling, debugging and browser testing.
 - **Changes made:** Added a mobile menu that reuses the header links, highlights the current page, supports keyboard navigation and respects reduced-motion preferences.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/43
+### 17-12-2026 | Priscilla | Claude.ai
+
+- **Task:** #72 - Implement Single Recipe Page
+- **Used for:** Assistance with creating the reviews section, and correct styling of Instructions bullet points and time overview section (prep-time, cook time, total time, servings)
+- **Changes made:** Added styling and review section in accordance to Figma design
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/72

@@ -1,3 +1,4 @@
+'use client';
 import type { RecipeBrowserRecipe } from '@/types/recipe';
 import FavoriteButton from '../favorites/FavoriteButton';
 import Link from 'next/link';

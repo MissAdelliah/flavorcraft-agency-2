@@ -62,7 +62,14 @@ export default async function Home() {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-8">
-      <h1>FlavorCraft Labs</h1>
+      <header className="mb-8 text-center md:mb-12">
+        <h1 className="text-heading text-3xl font-bold md:text-4xl">
+          Discover Delicious <span className="text-primary">Recipes</span>
+        </h1>
+        <p className="text-muted mt-3 text-sm md:text-base">
+          Find, filter and save recipes for every occasion.
+        </p>
+      </header>
       <RecipeBrowser recipes={recipeBrowserRecipes} />
     </div>
   );
