@@ -45,7 +45,7 @@ export default function RecipeBrowser({
           Search by title
           <input
             type="search"
-            className="rounded border px-2 py-1"
+            className="bg-surface rounded border px-2 py-1"
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -64,7 +64,7 @@ export default function RecipeBrowser({
         <label className="grid gap-1">
           Category
           <select
-            className="rounded border px-2 py-1"
+            className="bg-surface text-foreground rounded border px-2 py-1 scheme-dark"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
           >
@@ -80,7 +80,7 @@ export default function RecipeBrowser({
         <label className="grid gap-1">
           Ingredient
           <input
-            className="rounded border px-2 py-1"
+            className="bg-surface rounded border px-2 py-1"
             value={ingredient}
             onChange={(event) => setIngredient(event.target.value)}
           />
@@ -89,7 +89,7 @@ export default function RecipeBrowser({
         <label className="grid gap-1">
           Dietary tag
           <input
-            className="rounded border px-2 py-1"
+            className="bg-surface rounded border px-2 py-1"
             placeholder="Vegetarian"
             value={dietaryTag}
             onChange={(event) => setDietaryTag(event.target.value)}
