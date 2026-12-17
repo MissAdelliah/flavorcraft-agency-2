@@ -5,6 +5,7 @@
   --color-background: #100f0e;
   --color-surface: #1c1917; /*mobile card*/
   --color-surface-dark: #171717; /*desktop card*/
+  --color-secondary: #fffaf7;
 
   /*Borders*/
   --color-border: #39312b; /*Border on recipe cards mobile*/

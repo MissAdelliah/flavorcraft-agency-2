@@ -236,7 +236,9 @@ export default async function Page({ params }) {
     totalTime: toDuration(recipe.prepTime + recipe.cookTime),
     recipeYield: `${recipe.servings} servings`,
     keywords: recipe.tags.join(', '),
-    recipeIngredient: recipe.ingredients.map(formatIngredient),
+    recipeIngredient: recipe.ingredients.map
+      (ingredient) =>
+        `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`,
     recipeInstructions: recipe.instructions.map((text) => ({
       '@type': 'HowToStep',
       text,
@@ -260,7 +262,6 @@ export default async function Page({ params }) {
 }
 ```
 
-- Create a helper function `formatIngredient` to handle cases of undefined or bad data in `ingredients.unit`
 - Create a helper function `toDuration` to convert minutes into ISO 8601 duration
 
 - [Next.js Documentation on JSON-LD](https://nextjs.org/docs/app/guides/json-ld)

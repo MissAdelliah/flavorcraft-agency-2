@@ -133,6 +133,12 @@ There are two ways to add your AI usage:
 - **Changes made:** Moved clarity script that was originally in the root layout.tsx to the CookieBanner component. Incorporated js code for communicating consent to Clarity into the script to avoid repetition in code.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
 
+### 14-12-2026 | Tomine | ChatGPT
+
+- **Task:** Implement custom events with Plausible.
+- **Used for:** Understanding how to implement meaningful custom event for conveyed recipe search in RecipeBrowser without generating too much unnecessary data, when there is no onSumbit event, only onChange events.
+- **Changes made:** Added logic to the search inputs onChange function that fires the custom event "Recipe Search Started", to avoid event firing for ever keystroke.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/41
 ### 11/14-12-2026 | Priscilla | Claude.ai
 
 - **Task:** #45 - Implement Authentication API & Session Management
@@ -153,6 +159,13 @@ There are two ways to add your AI usage:
 - **Used for:** Assistance with authentication integration, responsive styling, reusable logo implementation, accessibility improvements and code review.
 - **Changes made:** Integrated Header and Footer into the root layout, prepared navigation for authentication states, applied global design tokens, created a reusable Logo component and improved mobile touch targets.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/40
+
+### 15-12-2026 | Tomine | Claude.ai
+
+- **Task:** Create a context to ensure local persistence for favorites across several pages.
+- **Used for:** To plan and draft the context for favorites, including localstorage management.
+- **Changes made:** Implemented a type for FavoritesContext, including "isReady" variable to manage useEffect interactions when saving/updating the list in storage, as well as relevant actions. Structured a loadFavorites function to initially load the favorites into it's state. Put down the first draft of the provider function.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/52
 
 ### 15-12-2026 | Priscilla | Claude.ai
 

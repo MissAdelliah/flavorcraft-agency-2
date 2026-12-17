@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { RecipeBrowserRecipe } from '@/types/recipe';
 import { filterRecipes } from '@/utils/recipes/filterRecipes';
 import RecipeFeed from './RecipeFeed';
+import { track } from '@plausible-analytics/tracker';
 
 export default function RecipeBrowser({
   recipes,
@@ -46,7 +47,17 @@ export default function RecipeBrowser({
             type="search"
             className="rounded border px-2 py-1"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+
+              if (!query && event.target.value.trim()) {
+                track('Recipe Search Started', {
+                  props: {
+                    query: event.target.value,
+                  },
+                });
+              }
+            }}
           />
         </label>
 
