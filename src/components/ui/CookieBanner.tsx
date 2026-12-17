@@ -43,7 +43,7 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-2 bg-gray-800 p-4 text-white md:flex-row">
+    <div className="sticky bottom-0 flex flex-col items-center justify-center gap-2 bg-gray-800 p-4 text-white md:flex-row">
       <p>
         We are using cookies to improve your experience. Do you consent to us
         using Microsoft Clarity to collect analytics cookies, such as heat
