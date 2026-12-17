@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import HeroSection from '@/components/home/HeroSection';
+import ShareRecipe from '@/components/home/ShareRecipe';
 import StoryOfFlavorcraft from '@/components/home/StoryOfFlavorcraft';
 import FeaturedMeals from '@/components/home/FeaturedMeals';
 
@@ -20,20 +20,20 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div>
+    <div className="flex flex-col">
       <HeroSection />
-      <FeaturedMeals />
-      <StoryOfFlavorcraft />
 
-      <section className="mt-3">
-        <h2 className="font-bold">Want to post your own recipes?</h2>
-        <p>Coming soon.</p>
-      </section>
+      <div className="md:order-3">
+        <FeaturedMeals />
+      </div>
 
-      <section className="mt-3">
-        <h2 className="font-bold">What Our Clients Are Saying</h2>
-        <p>Testimonials coming soon.</p>
-      </section>
+      <div className="md:order-1">
+        <StoryOfFlavorcraft />
+      </div>
+
+      <div className="md:order-2">
+        <ShareRecipe />
+      </div>
     </div>
   );
 }

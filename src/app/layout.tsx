@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import PlausibleAnalytics from './plausible-analytics';
+import CookieBanner from '@/components/ui/CookieBanner';
 import { AuthProvider } from '@/context/AuthContext';
+import { FavoritesProvider } from '@/context/FavoritesContext';
 import { Inter } from 'next/font/google';
 import Header from '@/components/ui/Header';
 import Footer from '@/components/ui/Footer';
-import CookieBanner from '@/components/ui/CookieBanner';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -32,12 +34,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <AuthProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CookieBanner />
-        </AuthProvider>
+        <PlausibleAnalytics />
+        <CookieBanner />
+        <FavoritesProvider>
+          <AuthProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </AuthProvider>
+        </FavoritesProvider>
       </body>
     </html>
   );

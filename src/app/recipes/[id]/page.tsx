@@ -44,6 +44,8 @@ export async function generateMetadata({
   };
 }
 
+const toDuration = (minutes: number) => `PT${minutes}M`;
+
 interface RecipePageProps {
   params: Promise<{ id: string }>;
 }
@@ -55,15 +57,50 @@ export default async function SingleRecipePage({ params }: RecipePageProps) {
   console.log('recipe: ', recipe);
   if (!recipe) notFound();
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: recipe.title,
+    description: recipe.description,
+    recipeCategory: recipe.category,
+    prepTime: toDuration(recipe.prepTime),
+    cookTime: toDuration(recipe.cookTime),
+    totalTime: toDuration(recipe.prepTime + recipe.cookTime),
+    recipeYield: `${recipe.servings} servings`,
+    keywords: recipe.tags.join(', '),
+    recipeIngredient: recipe.ingredients.map(
+      (ingredient) =>
+        `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`,
+    ),
+    recipeInstructions: recipe.instructions.map((text) => ({
+      '@type': 'HowToStep',
+      text,
+    })),
+    image: [recipe.image.url],
+    author: { '@type': 'Person', name: recipe.owner.name },
+    datePublished: recipe.created,
+    dateModified: recipe.updated,
+  };
+
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <div className="relative">
         {recipe.image?.url ? (
           <img src={recipe.image.url} alt={recipe.image.alt || recipe.title} />
         ) : (
           <div className="h-48 w-full bg-gray-100"></div>
         )}
-        <FavoriteButton className="absolute top-3 right-3" />
+        <FavoriteButton
+          className="absolute top-3 right-3"
+          recipeId={recipe.id}
+          recipeTitle={recipe.title}
+        />
       </div>
       <div>
         <h2 className="text-2xl font-bold">{recipe.title}</h2>
