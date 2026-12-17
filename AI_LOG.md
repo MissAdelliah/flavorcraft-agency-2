@@ -173,3 +173,10 @@ There are two ways to add your AI usage:
 - **Used for:** Solving errors upon npm run lint
 - **Changes made:** Resolved lint errors in auth context and login
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/45
+
+### 17-12-2026 | Nicklas | ChatGPT
+
+- **Task:** #43 - Implement Mobile Hamburger Menu
+- **Used for:** Assistance with component structure, focus management, scroll locking, responsive styling, debugging and browser testing.
+- **Changes made:** Added a mobile menu that reuses the header links, highlights the current page, supports keyboard navigation and respects reduced-motion preferences.
+- **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/43
