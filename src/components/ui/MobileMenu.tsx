@@ -107,8 +107,15 @@ export default function MobileMenu({
           value: style.getPropertyValue(property),
           priority: style.getPropertyPriority(property),
         }));
+        const rootStyle = document.documentElement.style;
+        const previousGutter = rootStyle.getPropertyValue('scrollbar-gutter');
+        const previousGutterPriority =
+          rootStyle.getPropertyPriority('scrollbar-gutter');
         const { scrollX, scrollY } = window;
+        const hasScrollbar =
+          window.innerWidth > document.documentElement.clientWidth;
 
+        if (hasScrollbar) rootStyle.setProperty('scrollbar-gutter', 'stable');
         style.setProperty('overflow', 'hidden');
         style.setProperty('position', 'fixed');
         style.setProperty('top', `-${scrollY}px`);
@@ -119,6 +126,15 @@ export default function MobileMenu({
           for (const { property, value, priority } of previous) {
             if (value) style.setProperty(property, value, priority);
             else style.removeProperty(property);
+          }
+          if (hasScrollbar && previousGutter) {
+            rootStyle.setProperty(
+              'scrollbar-gutter',
+              previousGutter,
+              previousGutterPriority,
+            );
+          } else if (hasScrollbar) {
+            rootStyle.removeProperty('scrollbar-gutter');
           }
           window.scrollTo(scrollX, scrollY);
         };
@@ -192,7 +208,7 @@ export default function MobileMenu({
         aria-controls="mobile-navigation-menu"
         aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
         onClick={onToggle}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
         {isOpen ? (
           <svg
@@ -224,17 +240,25 @@ export default function MobileMenu({
       <div
         ref={menuRef}
         id="mobile-navigation-menu"
-        hidden={!isOpen}
-        className="fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-background px-5 py-6 text-foreground"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`fixed inset-x-0 bottom-0 top-[4.75rem] z-40 overflow-y-auto bg-background px-5 py-8 text-foreground [transition-duration:250ms,250ms,0ms] [transition-property:opacity,translate,visibility] ease-out motion-reduce:translate-y-0 motion-reduce:transition-none ${
+          isOpen
+            ? 'visible translate-y-0 opacity-100 [transition-delay:0ms,0ms,0ms]'
+            : 'invisible pointer-events-none -translate-y-2 opacity-0 [transition-delay:0ms,0ms,250ms]'
+        }`}
       >
-        <nav aria-labelledby="mobile-navigation-heading" className="mx-auto max-w-7xl">
+        <nav
+          aria-labelledby="mobile-navigation-heading"
+          className="mx-auto max-w-7xl"
+        >
           <h2
             id="mobile-navigation-heading"
-            className="mb-5 text-xl font-semibold"
+            className="mb-6 text-[32px] font-semibold"
           >
             Menu
           </h2>
-          <ul className="space-y-3">
+          <ul className="space-y-2.5">
             {links.map(({ href, label, description, icon }) => {
               const isActive = pathname === href;
 
@@ -244,14 +268,14 @@ export default function MobileMenu({
                     href={href}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={onClose}
-                    className={`flex min-h-20 items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${isActive ? 'border-primary' : ''}`}
+                    className={`flex min-h-[70px] items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${isActive ? 'border-primary' : ''}`}
                   >
-                    <span className="shrink-0 text-primary">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2b211c] text-primary">
                       <NavigationIcon icon={icon} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold">{label}</span>
-                      <span className="mt-1 block text-sm text-muted">
+                      <span className="block text-lg font-semibold">{label}</span>
+                      <span className="mt-1 block text-sm text-about">
                         {description}
                       </span>
                     </span>

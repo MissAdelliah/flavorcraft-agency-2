@@ -45,9 +45,9 @@ export default function Header() {
       className={`bg-background text-foreground ${isMenuOpen ? 'h-[4.75rem] md:h-auto' : ''}`}
     >
       <div
-        className={
+        className={`shadow-[inset_0_-1px_var(--color-border)] md:shadow-none ${
           isMenuOpen ? 'fixed inset-x-0 top-0 z-50 bg-background md:static' : ''
-        }
+        }`}
       >
         <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-y-4 px-5 py-4 md:grid-cols-[1fr_auto_1fr] md:gap-4">
           <MobileMenu
