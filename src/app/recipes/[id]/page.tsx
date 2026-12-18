@@ -1,7 +1,13 @@
 import getSingleRecipe from '@/services/api/getSingleRecipe';
+import getAllRecipeIds from '@/services/api/getAllRecipeIds';
 import FavoriteButton from '@/components/favorites/FavoriteButton';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+
+export async function generateStaticParams() {
+  const ids = await getAllRecipeIds();
+  return ids.map((id) => ({ id }));
+}
 
 export async function generateMetadata({
   params,
