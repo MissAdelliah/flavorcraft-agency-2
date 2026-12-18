@@ -2,6 +2,7 @@
 import type { RecipeBrowserRecipe } from '@/types/recipe';
 import FavoriteButton from '../favorites/FavoriteButton';
 import Link from 'next/link';
+import Image from 'next/image';
 import { track } from '@plausible-analytics/tracker';
 
 const difficultyColors: Record<string, string> = {
@@ -45,15 +46,15 @@ export default function RecipeCard({
           });
         }}
       >
-        <div className="shrink-0">
-          {recipe.image?.url ? (
-            <img
+        <div className="bg-muted relative h-24 w-28 shrink-0 overflow-hidden rounded-lg md:h-48 md:w-full md:rounded-none">
+          {recipe.image?.url && (
+            <Image
               src={recipe.image.url}
               alt={recipe.image.alt}
-              className="h-24 w-28 rounded-lg object-cover transition-transform duration-300 group-hover:scale-105 md:h-48 md:w-full md:rounded-none"
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 112px"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
-          ) : (
-            <div className="bg-muted h-24 w-28 rounded-lg md:h-48 md:w-full md:rounded-none"></div>
           )}
         </div>
 
