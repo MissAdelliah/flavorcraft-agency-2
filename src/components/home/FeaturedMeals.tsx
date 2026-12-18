@@ -31,7 +31,7 @@ export default async function FeaturedMeals() {
         <div className="mt-6 flex justify-center md:mb-30">
           <Link
             href="/recipes"
-            className="rounded-full bg-orange-500 px-6 py-3 font-medium text-black"
+            className="rounded-full bg-orange-500 px-6 py-3 font-semibold text-black"
           >
             Explore recipes →
           </Link>
