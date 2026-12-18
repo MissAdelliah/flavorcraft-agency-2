@@ -181,9 +181,17 @@ There are two ways to add your AI usage:
 - **Used for:** Assistance with component structure, focus management, scroll locking, responsive styling, debugging and browser testing.
 - **Changes made:** Added a mobile menu that reuses the header links, highlights the current page, supports keyboard navigation and respects reduced-motion preferences.
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/43
+
 ### 17-12-2026 | Priscilla | Claude.ai
 
 - **Task:** #72 - Implement Single Recipe Page
 - **Used for:** Assistance with creating the reviews section, and correct styling of Instructions bullet points and time overview section (prep-time, cook time, total time, servings)
 - **Changes made:** Added styling and review section in accordance to Figma design
 - **Link:** https://github.com/MissAdelliah/flavorcraft-agency-2/issues/72
+
+### 18-12-2026 | Priscilla | Claude.ai
+
+- **Task:** No specific task, but SEO improvements to increase Lighthouse score (reccomended by Tomine, our SEO and Analytics responsoble)
+- **Used for:** Assistance with explaining and finding files to improve in terms of specific Lighthouse score-tasks provided by Tomine
+- **Changes made:** 1. Pre-rendered the recipe pages with generateStaticParams (new getAllRecipeIds service). 2. Replaced <img> with next/image in RecipeCard and allowed remote image hosts in next.config.ts. 3. Made the cookie banner fixed so it no longer pushes the page down and causes layout shift.
+- **Link:** Ther is no task link, as this was not a task from the backlog, but an urgent task before submission
